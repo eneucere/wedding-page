@@ -52,6 +52,18 @@
   const PREVIEW_EDGE = 1600;
   const PREVIEW_QUALITY = 0.84;
   const VIDEO_METADATA_TIMEOUT_MS = 8000;
+  const IS_ANDROID = /Android/i.test(navigator.userAgent || "");
+  const CAN_USE_SYSTEM_PICKER =
+    IS_ANDROID && typeof window.showOpenFilePicker === "function";
+  const SYSTEM_PICKER_TYPES = [
+    {
+      description: "Photos and videos",
+      accept: {
+        "image/*": [".jpg", ".jpeg", ".png", ".webp", ".heic", ".heif", ".gif", ".avif"],
+        "video/*": [".mp4", ".m4v", ".mov", ".webm"],
+      },
+    },
+  ];
 
   const IMAGE_ICON = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="4.5" width="17" height="15" rx="2.5"/><circle cx="9" cy="10" r="1.6"/><path d="m4.5 17 4.7-4.6 3.4 3.2 2.3-2.1 4.6 4"/></svg>';
   const VIDEO_ICON = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5.5" width="13" height="13" rx="2.5"/><path d="m16 10.2 4.5-2.7v9l-4.5-2.7z"/></svg>';
@@ -887,14 +899,40 @@
   // ---------------------------------------------------------------------------
   // Events
   // ---------------------------------------------------------------------------
+  async function openFilePicker() {
+    if (uploading) return;
+
+    // On Android, Chrome's classic <input type="file"> chooser injects
+    // Camera / Camcorder shortcuts and some file providers only return one file.
+    // The system file picker (File System Access API, Chrome 132+) avoids both.
+    if (!CAN_USE_SYSTEM_PICKER) {
+      fileInput.click();
+      return;
+    }
+
+    try {
+      const handles = await window.showOpenFilePicker({
+        id: "wedding-guest-media",
+        multiple: true,
+        excludeAcceptAllOption: true,
+        types: SYSTEM_PICKER_TYPES,
+      });
+      const files = await Promise.all(handles.map((handle) => handle.getFile()));
+      addFiles(files);
+    } catch (err) {
+      if (err && err.name === "AbortError") return;
+      setMessage("The photo picker could not open. Please try again.", "error");
+    }
+  }
+
   function bindEvents() {
     dropzone.addEventListener("click", () => {
-      if (!uploading) fileInput.click();
+      openFilePicker();
     });
     dropzone.addEventListener("keydown", (event) => {
       if (event.key === "Enter" || event.key === " ") {
         event.preventDefault();
-        if (!uploading) fileInput.click();
+        openFilePicker();
       }
     });
     fileInput.addEventListener("change", () => {
