@@ -10,7 +10,7 @@ A Cloudflare Worker that serves our wedding page: honeymoon fund QR codes for **
 - **Share your photos & videos** section:
   - Optional name field
   - Drag-and-drop or file picker
-  - Separate **Photos** (`accept="image/*" multiple`) and **Videos** (`accept="video/*" multiple`) pickers. On Android Chrome this opens the Android photo/video pickers with multi-select and no Camera/Camcorder shortcuts. On Firefox for Android the `accept` filter is dropped before opening so Firefox uses the generic Files picker instead of its Camera/Camcorder “Choose an action” popup. Files can be added over multiple selections and accumulate in the queue.
+  - Separate **Photos** (`accept="image/*" multiple`) and **Videos** (`accept="video/*" multiple`) pickers. On Android Chrome this opens the Android photo/video pickers with multi-select and no Camera/Camcorder shortcuts. Files can be added over multiple selections and accumulate in the queue. Firefox for Android cannot invoke the Android Photo Picker from a web page, so it shows Firefox's own chooser (Camera/Camcorder/Files) and may return one file at a time. On Android Firefox the page shows a notice with an **Open in Chrome** link/instructions, and guests can keep tapping Photos/Videos to queue files one at a time if they stay in Firefox.
   - Photos up to 50 MB each; videos up to 2 minutes and 500 MB each
   - Up to 20 files per upload, including at most 3 videos
   - Guests cannot browse anyone else's uploads

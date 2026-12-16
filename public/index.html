@@ -114,6 +114,16 @@
 
       <div class="share__panel">
         <form id="upload-form" class="upload-form" novalidate>
+          <div class="browser-tip" id="firefox-tip" hidden>
+            <p>
+              <strong>Using Firefox on Android?</strong> Firefox limits selection to its own chooser.
+              For multi-select without camera options, open this page in Chrome (or use the
+              <span aria-hidden="true">&#8942;</span> menu &rarr; Open in app &rarr; Chrome).
+              You can also keep adding files one at a time here.
+            </p>
+            <a class="tip-button" id="open-in-chrome" href="#">Open in Chrome</a>
+          </div>
+
           <div class="field">
             <label for="guest-name">Your name <span class="field__optional">optional</span></label>
             <input

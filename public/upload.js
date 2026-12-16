@@ -15,6 +15,8 @@
   const turnstileContainer = document.getElementById("turnstile-container");
   const successPanel = document.getElementById("upload-success");
   const uploadMoreBtn = document.getElementById("upload-more");
+  const firefoxTip = document.getElementById("firefox-tip");
+  const openInChrome = document.getElementById("open-in-chrome");
 
   if (!section || !form || !dropzone || !photoInput || !videoInput || !fileListEl || !submitBtn) return;
 
@@ -895,6 +897,12 @@
   // ---------------------------------------------------------------------------
   // Events
   // ---------------------------------------------------------------------------
+  function chromeIntentUrl() {
+    const scheme = (location.protocol || "https:").replace(":", "") || "https";
+    const fallback = encodeURIComponent(location.href);
+    return `intent://${location.host}${location.pathname}${location.search}#Intent;scheme=${scheme};package=com.android.chrome;S.browser_fallback_url=${fallback};end`;
+  }
+
   function openPicker(kind) {
     if (uploading) return;
     const input = kind === "video" ? videoInput : photoInput;
@@ -902,13 +910,6 @@
     // Keep photo and video pickers separate. Mixing image/* and video/* in one
     // input makes Android Chrome fall back to a single-select file browser; a
     // pure image/* input invokes Android's multi-select Photo Picker instead.
-    //
-    // Firefox for Android still adds Camera / Camcorder to its chooser whenever
-    // accept names image/* or video/*. Dropping accept there opens the generic
-    // Files picker without those shortcuts; unsupported files are filtered in JS.
-    if (IS_ANDROID_FIREFOX) {
-      input.removeAttribute("accept");
-    }
     input.click();
   }
 
@@ -986,6 +987,12 @@
 
     bindEvents();
     section.hidden = false;
+
+    if (IS_ANDROID_FIREFOX && firefoxTip) {
+      if (openInChrome) openInChrome.href = chromeIntentUrl();
+      firefoxTip.hidden = false;
+    }
+
     updateUi();
 
     try {

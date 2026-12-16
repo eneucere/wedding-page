@@ -628,6 +628,53 @@ h1 em {
   color: var(--sage);
 }
 
+.browser-tip {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.55rem;
+  padding: 0.8rem 0.9rem;
+  border: 1px solid rgba(177, 141, 88, 0.3);
+  border-radius: 12px;
+  background: rgba(177, 141, 88, 0.1);
+}
+
+.browser-tip p {
+  margin: 0;
+  color: var(--ink-soft);
+  font-size: 0.78rem;
+  line-height: 1.55;
+}
+
+.browser-tip strong {
+  color: var(--ink);
+}
+
+.tip-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 36px;
+  padding: 0.45rem 0.85rem;
+  border-radius: 999px;
+  background: var(--ink);
+  color: #ffffff;
+  font-size: 0.76rem;
+  font-weight: 700;
+  line-height: 1.2;
+  text-decoration: none;
+  transition: background-color 0.2s ease;
+}
+
+.tip-button:hover {
+  background: var(--ink-soft);
+}
+
+.tip-button:focus-visible {
+  outline: 2px solid var(--ink);
+  outline-offset: 3px;
+}
+
 .dropzone__icon {
   display: grid;
   place-items: center;
