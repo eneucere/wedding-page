@@ -126,14 +126,7 @@
             >
           </div>
 
-          <div
-            class="dropzone"
-            id="dropzone"
-            role="button"
-            tabindex="0"
-            aria-label="Choose photos or videos to upload"
-            aria-describedby="dropzone-details"
-          >
+          <div class="dropzone" id="dropzone" aria-describedby="dropzone-details">
             <span class="dropzone__icon" aria-hidden="true">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
                 <path d="M12 16V4"/>
@@ -142,16 +135,28 @@
               </svg>
             </span>
             <span class="dropzone__text">
-              <strong>Choose photos or videos</strong>
-              <span>or drag and drop them here</span>
+              <strong>Add from your gallery</strong>
+              <span>Pick photos and videos, or drop files here</span>
             </span>
-            <input
-              id="file-input"
-              type="file"
-              accept="image/jpeg,image/png,image/webp,image/heic,image/heif,image/gif,image/avif,video/mp4,video/quicktime,video/webm,.jpg,.jpeg,.png,.webp,.heic,.heif,.gif,.avif,.mp4,.mov,.m4v,.webm"
-              multiple
-              hidden
-            >
+            <div class="dropzone__buttons">
+              <button type="button" class="picker-button" id="pick-photos">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <rect x="3.5" y="4.5" width="17" height="15" rx="2.5"/>
+                  <circle cx="9" cy="10" r="1.6"/>
+                  <path d="m4.5 17 4.7-4.6 3.4 3.2 2.3-2.1 4.6 4"/>
+                </svg>
+                Photos
+              </button>
+              <button type="button" class="picker-button" id="pick-videos">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <rect x="3" y="5.5" width="13" height="13" rx="2.5"/>
+                  <path d="m16 10.2 4.5-2.7v9l-4.5-2.7z"/>
+                </svg>
+                Videos
+              </button>
+            </div>
+            <input id="photo-input" type="file" accept="image/*" multiple hidden>
+            <input id="video-input" type="file" accept="video/*" multiple hidden>
           </div>
           <p class="upload-note" id="dropzone-details">Your photos and videos are sent privately to Everett &amp; Mairegem.</p>
 

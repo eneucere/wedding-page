@@ -4,7 +4,10 @@
   const section = document.getElementById("share");
   const form = document.getElementById("upload-form");
   const dropzone = document.getElementById("dropzone");
-  const fileInput = document.getElementById("file-input");
+  const photoInput = document.getElementById("photo-input");
+  const videoInput = document.getElementById("video-input");
+  const pickPhotosBtn = document.getElementById("pick-photos");
+  const pickVideosBtn = document.getElementById("pick-videos");
   const fileListEl = document.getElementById("file-list");
   const guestNameInput = document.getElementById("guest-name");
   const messageEl = document.getElementById("upload-message");
@@ -13,7 +16,7 @@
   const successPanel = document.getElementById("upload-success");
   const uploadMoreBtn = document.getElementById("upload-more");
 
-  if (!section || !form || !dropzone || !fileInput || !fileListEl || !submitBtn) return;
+  if (!section || !form || !dropzone || !photoInput || !videoInput || !fileListEl || !submitBtn) return;
 
   const IMAGE_TYPES = {
     "image/jpeg": true,
@@ -52,18 +55,9 @@
   const PREVIEW_EDGE = 1600;
   const PREVIEW_QUALITY = 0.84;
   const VIDEO_METADATA_TIMEOUT_MS = 8000;
-  const IS_ANDROID = /Android/i.test(navigator.userAgent || "");
-  const CAN_USE_SYSTEM_PICKER =
-    IS_ANDROID && typeof window.showOpenFilePicker === "function";
-  const SYSTEM_PICKER_TYPES = [
-    {
-      description: "Photos and videos",
-      accept: {
-        "image/*": [".jpg", ".jpeg", ".png", ".webp", ".heic", ".heif", ".gif", ".avif"],
-        "video/*": [".mp4", ".m4v", ".mov", ".webm"],
-      },
-    },
-  ];
+  const USER_AGENT = navigator.userAgent || "";
+  const IS_ANDROID = /Android/i.test(USER_AGENT);
+  const IS_ANDROID_FIREFOX = IS_ANDROID && /Firefox\//i.test(USER_AGENT);
 
   const IMAGE_ICON = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="4.5" width="17" height="15" rx="2.5"/><circle cx="9" cy="10" r="1.6"/><path d="m4.5 17 4.7-4.6 3.4 3.2 2.3-2.1 4.6 4"/></svg>';
   const VIDEO_ICON = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5.5" width="13" height="13" rx="2.5"/><path d="m16 10.2 4.5-2.7v9l-4.5-2.7z"/></svg>';
@@ -570,8 +564,10 @@
     const hasFailed = queue.some((item) => item.status === "failed");
 
     dropzone.classList.toggle("is-disabled", uploading);
-    dropzone.setAttribute("aria-disabled", uploading ? "true" : "false");
-    fileInput.disabled = uploading;
+    photoInput.disabled = uploading;
+    videoInput.disabled = uploading;
+    if (pickPhotosBtn) pickPhotosBtn.disabled = uploading;
+    if (pickVideosBtn) pickVideosBtn.disabled = uploading;
     if (guestNameInput) guestNameInput.disabled = uploading;
     form.setAttribute("aria-busy", uploading ? "true" : "false");
 
@@ -899,45 +895,33 @@
   // ---------------------------------------------------------------------------
   // Events
   // ---------------------------------------------------------------------------
-  async function openFilePicker() {
+  function openPicker(kind) {
     if (uploading) return;
+    const input = kind === "video" ? videoInput : photoInput;
 
-    // On Android, Chrome's classic <input type="file"> chooser injects
-    // Camera / Camcorder shortcuts and some file providers only return one file.
-    // The system file picker (File System Access API, Chrome 132+) avoids both.
-    if (!CAN_USE_SYSTEM_PICKER) {
-      fileInput.click();
-      return;
+    // Keep photo and video pickers separate. Mixing image/* and video/* in one
+    // input makes Android Chrome fall back to a single-select file browser; a
+    // pure image/* input invokes Android's multi-select Photo Picker instead.
+    //
+    // Firefox for Android still adds Camera / Camcorder to its chooser whenever
+    // accept names image/* or video/*. Dropping accept there opens the generic
+    // Files picker without those shortcuts; unsupported files are filtered in JS.
+    if (IS_ANDROID_FIREFOX) {
+      input.removeAttribute("accept");
     }
-
-    try {
-      const handles = await window.showOpenFilePicker({
-        id: "wedding-guest-media",
-        multiple: true,
-        excludeAcceptAllOption: true,
-        types: SYSTEM_PICKER_TYPES,
-      });
-      const files = await Promise.all(handles.map((handle) => handle.getFile()));
-      addFiles(files);
-    } catch (err) {
-      if (err && err.name === "AbortError") return;
-      setMessage("The photo picker could not open. Please try again.", "error");
-    }
+    input.click();
   }
 
   function bindEvents() {
-    dropzone.addEventListener("click", () => {
-      openFilePicker();
+    if (pickPhotosBtn) pickPhotosBtn.addEventListener("click", () => openPicker("photo"));
+    if (pickVideosBtn) pickVideosBtn.addEventListener("click", () => openPicker("video"));
+    photoInput.addEventListener("change", () => {
+      addFiles(photoInput.files);
+      photoInput.value = "";
     });
-    dropzone.addEventListener("keydown", (event) => {
-      if (event.key === "Enter" || event.key === " ") {
-        event.preventDefault();
-        openFilePicker();
-      }
-    });
-    fileInput.addEventListener("change", () => {
-      addFiles(fileInput.files);
-      fileInput.value = "";
+    videoInput.addEventListener("change", () => {
+      addFiles(videoInput.files);
+      videoInput.value = "";
     });
 
     ["dragenter", "dragover"].forEach((type) => {
