@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Our Honeymoon Fund</title>
+  <meta name="description" content="Help us make memories on our honeymoon. Send a wedding gift through Venmo or Zelle.">
+  <meta name="theme-color" content="#fbf8f2">
+
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="assets/fonts/cormorant-garamond-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/manrope-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <main class="page">
+    <header class="hero">
+      <svg class="rings" viewBox="0 0 64 38" width="60" height="36" fill="none" aria-hidden="true">
+        <defs>
+          <mask id="ring-cut" maskUnits="userSpaceOnUse" x="0" y="0" width="64" height="38">
+            <rect width="64" height="38" fill="#fff"/>
+            <circle cx="32" cy="30.25" r="3.4" fill="#000"/>
+          </mask>
+        </defs>
+        <circle cx="40" cy="20" r="13" stroke="currentColor" stroke-width="1.6"/>
+        <circle cx="24" cy="20" r="13" stroke="currentColor" stroke-width="1.6" mask="url(#ring-cut)"/>
+        <path d="M32 1c.35 2 1.3 2.95 3.3 3.3-2 .35-2.95 1.3-3.3 3.3-.35-2-1.3-2.95-3.3-3.3 2-.35 2.95-1.3 3.3-3.3Z" fill="currentColor"/>
+      </svg>
+
+      <p class="eyebrow">With love &amp; gratitude</p>
+      <h1>Our <em>Honeymoon</em> Fund</h1>
+      <p class="lede">
+        Your presence at our wedding means the world to us. If you&rsquo;d like to help us make
+        memories on our honeymoon, you can send a gift using Venmo or Zelle below.
+      </p>
+    </header>
+
+    <section class="cards" aria-label="Ways to send a honeymoon gift">
+
+      <!-- Venmo -->
+      <article class="card card--venmo" aria-labelledby="venmo-brand">
+        <h2 class="brand brand--venmo" id="venmo-brand">venmo</h2>
+        <p class="identity">
+          <span class="identity__name">Everett Neucere</span>
+          <span class="identity__detail identity__detail--phone">281-923-3901</span>
+          <span class="identity__detail">@EverettNeucere</span>
+        </p>
+
+        <figure class="qr-frame">
+          <img
+            src="assets/venmo-qr.png"
+            width="474"
+            height="474"
+            alt="Venmo QR code for sending a gift to Everett Neucere"
+            fetchpriority="high"
+          >
+        </figure>
+
+        <p class="hint">Scan with your camera, or tap below.</p>
+        <a
+          class="button"
+          href="https://venmo.com/code?user_id=1999425731821568897&amp;created=1797293341"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          Open Venmo
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M7 17 17 7"/>
+            <path d="M8 7h9v9"/>
+          </svg>
+          <span class="sr-only">(opens in a new tab)</span>
+        </a>
+      </article>
+
+      <!-- Zelle -->
+      <article class="card card--zelle" aria-labelledby="zelle-brand">
+        <h2 class="brand brand--zelle" id="zelle-brand">Zelle<span class="reg" aria-hidden="true">&reg;</span></h2>
+        <p class="identity">
+          <span class="identity__name">Mairegem Lampong</span>
+          <span class="identity__detail identity__detail--phone">346-857-8797</span>
+        </p>
+
+        <p class="qr-instruction">Scan the code in the app.</p>
+
+        <figure class="qr-frame">
+          <img
+            src="assets/zelle-qr.png"
+            width="384"
+            height="384"
+            alt="Zelle QR code for sending a gift to Mairegem Lampong"
+            fetchpriority="high"
+          >
+        </figure>
+      </article>
+
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <p><span class="heart" aria-hidden="true">&#9829;</span> Thank you for celebrating with us.</p>
+  </footer>
+</body>
+</html>

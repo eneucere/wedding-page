@@ -1,0 +1,17 @@
+{
+  "name": "wedding-page",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Our honeymoon fund and guest photo upload page",
+  "scripts": {
+    "build": "node -e \"console.log('No build step required')\"",
+    "dev": "wrangler dev",
+    "deploy": "wrangler deploy"
+  },
+  "devDependencies": {
+    "wrangler": "^4.173.1"
+  },
+  "engines": {
+    "node": ">=22.19.0"
+  }
+}

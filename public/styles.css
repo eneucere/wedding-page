@@ -1,0 +1,444 @@
+/* ---------------------------------------------
+   Fonts (bundled locally so the page works offline)
+   --------------------------------------------- */
+@font-face {
+  font-family: "Cormorant Garamond";
+  font-style: normal;
+  font-weight: 500 600;
+  font-display: swap;
+  src: url("assets/fonts/cormorant-garamond-latin.woff2") format("woff2");
+}
+
+@font-face {
+  font-family: "Cormorant Garamond";
+  font-style: italic;
+  font-weight: 500 600;
+  font-display: swap;
+  src: url("assets/fonts/cormorant-garamond-italic-latin.woff2") format("woff2");
+}
+
+@font-face {
+  font-family: "Manrope";
+  font-style: normal;
+  font-weight: 400 800;
+  font-display: swap;
+  src: url("assets/fonts/manrope-latin.woff2") format("woff2");
+}
+
+/* ---------------------------------------------
+   Tokens
+   --------------------------------------------- */
+:root {
+  --bg: #fbf8f2;
+  --surface: #ffffff;
+  --ink: #2d322c;
+  --ink-soft: #3f463f;
+  --muted: #6b6961;
+  --sage: #5f6b54;
+  --gold: #b18d58;
+  --line: #ebe3d6;
+  --line-strong: #dcd1bf;
+  --venmo: #008cff;
+  --zelle: #6d1ed4;
+  --font-serif: "Cormorant Garamond", Georgia, "Times New Roman", serif;
+  --font-sans: "Manrope", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+}
+
+/* ---------------------------------------------
+   Base
+   --------------------------------------------- */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  min-height: 100svh;
+  display: flex;
+  flex-direction: column;
+  color: var(--ink);
+  font-family: var(--font-sans);
+  background:
+    radial-gradient(56rem 28rem at 50% -10rem, rgba(216, 194, 154, 0.34), transparent 70%),
+    radial-gradient(40rem 32rem at 112% 62%, rgba(147, 163, 132, 0.16), transparent 72%),
+    radial-gradient(36rem 28rem at -12% 78%, rgba(216, 194, 154, 0.18), transparent 70%),
+    var(--bg);
+  background-repeat: no-repeat;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+.page {
+  flex: 1;
+  width: 100%;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* ---------------------------------------------
+   Hero
+   --------------------------------------------- */
+.hero {
+  max-width: 48rem;
+  margin: 0 auto;
+  padding: clamp(2rem, 4.2vw, 3rem) 1.5rem clamp(1.5rem, 2.8vw, 2rem);
+  text-align: center;
+}
+
+.rings {
+  display: inline-block;
+  width: 54px;
+  height: auto;
+  color: var(--gold);
+}
+
+.eyebrow {
+  margin: 0.8rem 0 0.65rem;
+  color: var(--sage);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.22em;
+  line-height: 1.5;
+  text-transform: uppercase;
+}
+
+h1 {
+  margin: 0 0 0.7rem;
+  font-family: var(--font-serif);
+  font-size: clamp(2.05rem, 10.15vw, 4.1rem);
+  font-weight: 600;
+  line-height: 1.02;
+  letter-spacing: -0.015em;
+  text-wrap: balance;
+}
+
+h1 em {
+  color: var(--sage);
+  font-style: italic;
+  font-weight: 500;
+}
+
+.lede {
+  max-width: 42rem;
+  margin: 0 auto;
+  color: var(--muted);
+  font-size: clamp(0.95rem, 1.6vw, 1.02rem);
+  line-height: 1.7;
+  text-wrap: pretty;
+}
+
+/* ---------------------------------------------
+   QR cards
+   --------------------------------------------- */
+.cards {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: flex-start;
+  gap: 1.5rem;
+  width: 100%;
+  max-width: 53.75rem;
+  margin: 0 auto;
+  padding: 0 1.5rem 2.75rem;
+}
+
+.card {
+  --brand: var(--ink);
+  position: relative;
+  display: flex;
+  flex: 1 1 20rem;
+  flex-direction: column;
+  align-items: center;
+  width: 100%;
+  max-width: 24.625rem;
+  padding: 1.65rem 1.6rem 1.6rem;
+  background: var(--surface);
+  border: 1px solid rgba(126, 104, 72, 0.14);
+  border-radius: 1.75rem;
+  box-shadow:
+    0 1px 2px rgba(60, 46, 25, 0.04),
+    0 30px 60px -34px rgba(74, 56, 28, 0.32);
+}
+
+.card::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 2.25rem;
+  right: 2.25rem;
+  height: 2px;
+  border-radius: 999px;
+  background: linear-gradient(90deg, transparent, var(--brand) 30%, var(--brand) 70%, transparent);
+  opacity: 0.55;
+}
+
+.card--venmo {
+  --brand: var(--venmo);
+}
+
+.card--zelle {
+  --brand: var(--zelle);
+}
+
+.brand {
+  margin: 0 0 0.5rem;
+  color: var(--brand);
+  font-family: var(--font-sans);
+  font-size: 1.52rem;
+  font-weight: 800;
+  line-height: 1.15;
+  letter-spacing: -0.04em;
+}
+
+.brand--venmo {
+  font-style: italic;
+  letter-spacing: -0.055em;
+}
+
+.brand .reg {
+  position: relative;
+  top: 0.18em;
+  display: inline-block;
+  margin-left: 1px;
+  font-size: 0.36em;
+  font-weight: 700;
+  letter-spacing: 0;
+  vertical-align: top;
+}
+
+.identity {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 2px;
+  min-height: 60px;
+  margin: 0 0 1rem;
+  text-align: center;
+  line-height: 1.35;
+}
+
+.identity__name {
+  color: var(--ink);
+  font-size: 0.95rem;
+  font-weight: 600;
+  letter-spacing: -0.005em;
+}
+
+.identity__detail {
+  color: var(--muted);
+  font-size: 0.82rem;
+  font-weight: 500;
+}
+
+.identity__detail--phone {
+  color: var(--ink-soft);
+  letter-spacing: 0.01em;
+  white-space: nowrap;
+}
+
+.card--zelle .identity {
+  margin-bottom: 0.65rem;
+}
+
+.qr-instruction {
+  margin: 0 0 0.8rem;
+  color: var(--ink);
+  font-size: 0.95rem;
+  font-weight: 700;
+  line-height: 1.4;
+  text-align: center;
+}
+
+.qr-frame {
+  width: 100%;
+  margin: 0;
+  padding: 0.5rem;
+  overflow: hidden;
+  background: #ffffff;
+  border: 1px solid var(--line);
+  border-radius: 1.15rem;
+}
+
+.qr-frame img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1 / 1;
+  border-radius: 0.65rem;
+}
+
+.hint {
+  margin: 0.75rem 0 0.9rem;
+  color: var(--muted);
+  font-size: 0.8rem;
+  line-height: 1.4;
+  text-align: center;
+}
+
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.55rem;
+  width: 100%;
+  min-height: 50px;
+  padding: 0.75rem 1.4rem;
+  border-radius: 999px;
+  background: var(--ink);
+  color: #ffffff;
+  font-size: 0.93rem;
+  font-weight: 700;
+  letter-spacing: 0.01em;
+  line-height: 1.2;
+  text-decoration: none;
+  box-shadow: 0 10px 20px -12px rgba(37, 45, 37, 0.55);
+  transition:
+    background-color 0.2s ease,
+    box-shadow 0.2s ease,
+    transform 0.2s ease;
+}
+
+.button svg {
+  width: 17px;
+  height: 17px;
+  flex: none;
+  transition: transform 0.2s ease;
+}
+
+.button:hover {
+  background: var(--ink-soft);
+  box-shadow: 0 14px 24px -12px rgba(37, 45, 37, 0.55);
+  transform: translateY(-1px);
+}
+
+.button:hover svg {
+  transform: translate(2px, -2px);
+}
+
+.button:active {
+  transform: translateY(0);
+}
+
+.button:focus-visible {
+  outline: 2px solid var(--ink);
+  outline-offset: 4px;
+}
+
+/* ---------------------------------------------
+   Footer
+   --------------------------------------------- */
+.site-footer {
+  padding: 0 1.5rem 2.25rem;
+  text-align: center;
+}
+
+.site-footer p {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.7rem;
+  margin: 0;
+  color: var(--ink-soft);
+  font-family: var(--font-serif);
+  font-size: 1.3rem;
+  font-style: italic;
+  font-weight: 500;
+  line-height: 1.4;
+}
+
+.site-footer p::before,
+.site-footer p::after {
+  content: "";
+  width: 2rem;
+  height: 1px;
+  background: var(--line-strong);
+}
+
+.site-footer .heart {
+  color: var(--gold);
+  font-size: 0.78rem;
+  font-style: normal;
+}
+
+/* ---------------------------------------------
+   Responsive
+   --------------------------------------------- */
+@media (max-width: 720px) {
+  .cards {
+    flex-direction: column;
+    align-items: center;
+    gap: 1.15rem;
+    max-width: 27rem;
+    padding: 0 1rem 2.5rem;
+  }
+
+  .card {
+    flex: 0 0 auto;
+    max-width: none;
+    padding: 1.5rem 1.4rem 1.4rem;
+    border-radius: 1.65rem;
+  }
+
+  .site-footer {
+    padding-bottom: 2rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .site-footer p::before,
+  .site-footer p::after {
+    display: none;
+  }
+}
+
+@media (max-width: 360px) {
+  .card {
+    padding: 1.25rem 1rem 1.15rem;
+    border-radius: 1.4rem;
+  }
+
+  .brand {
+    font-size: 1.4rem;
+  }
+
+  .qr-frame {
+    padding: 0.375rem;
+    border-radius: 0.9rem;
+  }
+
+  .site-footer p {
+    gap: 0.5rem;
+    font-size: 1.15rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .button,
+  .button svg {
+    transition: none;
+  }
+
+  .button:hover {
+    transform: none;
+  }
+
+  .button:hover svg {
+    transform: none;
+  }
+}
