@@ -167,17 +167,6 @@ body {
   filter: drop-shadow(0 0 16px rgba(255, 224, 150, 0.35));
 }
 
-.parol::before {
-  content: "";
-  position: absolute;
-  bottom: calc(100% - 12px);
-  left: 50%;
-  width: 1px;
-  height: var(--string, 80px);
-  background: linear-gradient(180deg, rgba(255, 255, 255, 0.12), rgba(255, 255, 255, 0.55));
-  transform: translateX(-50%);
-}
-
 .parol svg {
   display: block;
   width: 100%;
@@ -187,11 +176,11 @@ body {
 
 .parol--1 { --w: 112px; --string: 56px; top: 10px; left: 2.5%; color: #eec26e; opacity: 0.96; }
 .parol--2 { --w: 152px; --string: 92px; top: -8px; left: 10%; color: #c8def6; opacity: 0.92; }
-.parol--3 { --w: 82px; --string: 118px; top: 34px; left: 20.5%; color: #f2cf83; opacity: 0.9; }
+.parol--3 { --w: 82px; top: 34px; left: 20.5%; color: #c8def6; opacity: 0.9; }
 .parol--4 { --w: 94px; --string: 180px; top: 132px; left: 5.5%; color: #edf2f9; opacity: 0.88; }
 .parol--5 { --w: 112px; --string: 52px; top: 8px; right: 2.5%; color: #eec26e; opacity: 0.96; }
 .parol--6 { --w: 152px; --string: 94px; top: -8px; right: 10%; color: #c8def6; opacity: 0.92; }
-.parol--7 { --w: 84px; --string: 122px; top: 38px; right: 20.5%; color: #f2cf83; opacity: 0.9; }
+.parol--7 { --w: 84px; top: 38px; right: 20.5%; color: #c8def6; opacity: 0.9; }
 .parol--8 { --w: 96px; --string: 186px; top: 138px; right: 5.5%; color: #edf2f9; opacity: 0.88; }
 
 .top-banner__content {
