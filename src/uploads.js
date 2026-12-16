@@ -17,9 +17,15 @@ export function uploadsConfigured(env) {
 }
 
 export function handleConfig(env) {
-  const enabled = uploadsConfigured(env);
+  const checks = {
+    r2BucketBinding: Boolean(env.PHOTOS),
+    turnstileSiteKey: Boolean(env.TURNSTILE_SITE_KEY),
+    turnstileSecretKey: Boolean(env.TURNSTILE_SECRET_KEY),
+  };
+  const enabled = checks.r2BucketBinding && checks.turnstileSiteKey && checks.turnstileSecretKey;
   return json({
     uploadsEnabled: enabled,
+    checks,
     turnstileSiteKey: enabled ? env.TURNSTILE_SITE_KEY : "",
     limits: {
       maxFiles: LIMITS.maxFiles,
