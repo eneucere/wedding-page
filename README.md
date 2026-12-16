@@ -2,6 +2,12 @@
 
 A Cloudflare Worker that serves our wedding page: honeymoon fund QR codes for **Venmo** and **Zelle**, plus a private guest photo & video uploader with an admin-only gallery.
 
+- **Live site:** <https://wedding.neucere.com/>
+- **Admin gallery:** <https://wedding.neucere.com/admin/> (protected by Cloudflare Access)
+- **Guest QR code target:** `https://wedding.neucere.com/`
+
+The Worker is still reachable at `https://wedding-page.neucere1.workers.dev/` as a fallback, but `https://wedding.neucere.com/` is the canonical address.
+
 ## What guests see
 
 - Honeymoon fund cards:
@@ -66,7 +72,7 @@ The bucket is bound to the Worker in `wrangler.jsonc` as `PHOTOS`. The bucket mu
 
 ### 3. Create a Turnstile widget
 
-Create a Turnstile widget for the Worker hostname, e.g. `wedding-page.YOUR-SUBDOMAIN.workers.dev`. Keep the Site Key and Secret Key.
+Create a Turnstile widget with hostname **`wedding.neucere.com`** (and optionally `wedding-page.neucere1.workers.dev` while the fallback URL is in use). Keep the Site Key and Secret Key.
 
 ### 4. Connect the repository to Workers Builds
 
@@ -78,13 +84,17 @@ Create a Turnstile widget for the Worker hostname, e.g. `wedding-page.YOUR-SUBDO
 6. Deploy command: `npx wrangler deploy`.
 7. Save and deploy.
 
-The site is served at:
+The Worker's default address is `https://wedding-page.<your-account-subdomain>.workers.dev`.
+
+To serve it on the custom domain, open the Worker's **Settings → Domains & Routes → Add → Custom Domain** and add **`wedding.neucere.com`**. Cloudflare creates the DNS record and certificate automatically. The canonical site is then:
 
 ```text
-https://wedding-page.<your-account-subdomain>.workers.dev
+https://wedding.neucere.com/
 ```
 
-Every push to `main` redeploys it. If the Worker already exists in Cloudflare under a different name, rename either the Worker or the `name` field in `wrangler.jsonc` so they match.
+The `neucere.com` zone must be active in the same Cloudflare account. Every push to `main` redeploys both addresses. If the Worker already exists in Cloudflare under a different name, rename either the Worker or the `name` field in `wrangler.jsonc` so they match.
+
+Generate the guest QR code for **`https://wedding.neucere.com/`**, not the `workers.dev` address.
 
 ### 5. Runtime variables and secrets
 
@@ -102,7 +112,7 @@ No R2 credentials are needed at runtime. The uploader section stays hidden until
 In **Zero Trust → Access → Applications → Add an application → Self-hosted**:
 
 - **Application name:** `Wedding Admin`
-- **Domain:** `wedding-page.<your-account-subdomain>.workers.dev`
+- **Domain:** `wedding.neucere.com` (add `wedding-page.neucere1.workers.dev` as a second public hostname only if the fallback URL should stay protected too)
 - **Path:** `admin` (covers `/admin` and its subpaths; if the UI asks for separate paths, add `admin` and `admin/*`)
 - **Session duration:** one week or one month
 - **Identity provider:** One-time PIN
@@ -112,7 +122,7 @@ Verify in a private browser window that `/admin/` prompts for email sign-in whil
 
 ### Do not make the R2 bucket public
 
-Everything is served through the Worker. The bucket needs no CORS policy, custom domain, or public `r2.dev` URL.
+Everything is served through the Worker. The bucket itself needs no CORS policy, custom domain, or public `r2.dev` URL.
 
 ## Local development
 
