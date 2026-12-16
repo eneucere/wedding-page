@@ -1,24 +1,124 @@
+@font-face {
+  font-family: "Cormorant Garamond";
+  font-style: normal;
+  font-weight: 500 600;
+  font-display: swap;
+  src: url("../assets/fonts/cormorant-garamond-latin.woff2") format("woff2");
+}
+
+@font-face {
+  font-family: "Cormorant Garamond";
+  font-style: italic;
+  font-weight: 500 600;
+  font-display: swap;
+  src: url("../assets/fonts/cormorant-garamond-italic-latin.woff2") format("woff2");
+}
+
+@font-face {
+  font-family: "Manrope";
+  font-style: normal;
+  font-weight: 400 800;
+  font-display: swap;
+  src: url("../assets/fonts/manrope-latin.woff2") format("woff2");
+}
+
 :root {
-  --bg: #122e25;
-  --surface: #1b3a2f;
-  --surface-hover: #24493a;
-  --green: #2f5d4a;
-  --green-light: #4a8a6c;
-  --text: #efe8d4;
-  --muted: #9fb2a1;
-  --gold: #d4af37;
+  --bg: #050f22;
+  --night: #071a36;
+  --surface: #0a1f3d;
+  --surface-hover: #163152;
+  --green: #335179;
+  --green-light: #8ea5c4;
+  --text: #eef3fa;
+  --muted: #aebfd4;
+  --gold: #d9ad68;
+  --gold-bright: #e7bd68;
+  --blue: #667fa6;
+  --mist: #edf1f6;
   --radius: 14px;
+  --font-serif: "Cormorant Garamond", Georgia, "Times New Roman", serif;
+  --font-sans: "Manrope", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
 }
 
 * { box-sizing: border-box; }
 
 body {
   margin: 0;
-  font-family: Georgia, "Times New Roman", serif;
+  font-family: var(--font-sans);
   background:
-    radial-gradient(ellipse 55% 38% at 50% -8%, rgba(212, 175, 55, 0.10), transparent 65%),
-    var(--bg);
+    radial-gradient(circle, rgba(255, 255, 255, 0.5) 1px, transparent 1.7px),
+    radial-gradient(circle, rgba(255, 244, 200, 0.4) 1px, transparent 1.7px),
+    radial-gradient(52rem 24rem at 50% -10rem, rgba(231, 189, 104, 0.12), transparent 68%),
+    radial-gradient(38rem 30rem at 0% 34%, rgba(102, 127, 166, 0.18), transparent 72%),
+    radial-gradient(38rem 30rem at 100% 58%, rgba(102, 127, 166, 0.16), transparent 72%),
+    linear-gradient(180deg, var(--bg) 0%, var(--night) 42%, #0a2147 100%);
+  background-size:
+    340px 230px,
+    280px 260px,
+    auto,
+    auto,
+    auto,
+    auto;
   color: var(--text);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+.parol-defs {
+  position: absolute;
+  width: 0;
+  height: 0;
+  overflow: hidden;
+}
+
+.side-parols {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.side-parol {
+  position: absolute;
+  display: block;
+  width: var(--w, 110px);
+  opacity: var(--o, 0.9);
+  filter: drop-shadow(0 0 14px rgba(255, 224, 150, 0.28));
+}
+
+.side-parol svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+
+.side-parol--1 { --w: 142px; --o: .94; top: 7vh; left: 1.1vw; }
+.side-parol--2 { --w: 92px; --o: .92; top: 29vh; left: 2.4vw; color: #eec26e; }
+.side-parol--3 { --w: 120px; --o: .9; top: 53vh; left: .5vw; }
+.side-parol--4 { --w: 84px; --o: .88; top: 76vh; left: 2vw; color: #c8def6; }
+.side-parol--5 { --w: 92px; --o: .92; top: 6vh; right: 2.4vw; color: #c8def6; }
+.side-parol--6 { --w: 142px; --o: .94; top: 27vh; right: 1vw; }
+.side-parol--7 { --w: 84px; --o: .88; top: 52vh; right: 2.2vw; color: #eec26e; }
+.side-parol--8 { --w: 118px; --o: .9; top: 75vh; right: .5vw; }
+
+.back-nav,
+.chart,
+.foot-note {
+  position: relative;
+  z-index: 1;
+}
+
+.result-card {
+  z-index: 2;
+}
+
+.topbar h1,
+.result-text h2,
+.chapel span,
+.pet-caption {
+  font-family: var(--font-serif);
 }
 
 /* ---------- Back link ---------- */
@@ -63,10 +163,11 @@ body {
   position: sticky;
   top: 0;
   z-index: 20;
-  background: rgba(18, 46, 37, 0.97);
-  border-bottom: 1px solid rgba(212, 175, 55, 0.25);
+  background: rgba(5, 15, 34, 0.97);
+  border-bottom: 1px solid rgba(217, 173, 104, 0.32);
   padding: 18px 16px 14px;
   text-align: center;
+  box-shadow: 0 10px 30px -18px rgba(0, 0, 0, 0.7);
 }
 
 .topbar h1 {
@@ -103,15 +204,15 @@ body {
   align-items: center;
   gap: 8px;
   background: var(--surface);
-  border: 1.5px solid rgba(212, 175, 55, 0.35);
+  border: 1.5px solid rgba(143, 181, 214, 0.35);
   border-radius: 999px;
   padding: 6px 14px;
-  box-shadow: 0 2px 12px rgba(0, 0, 0, 0.35);
+  box-shadow: 0 2px 12px rgba(0, 0, 0, 0.4);
 }
 
 .search-box:focus-within {
   border-color: var(--gold);
-  box-shadow: 0 0 0 3px rgba(212, 175, 55, 0.25);
+  box-shadow: 0 0 0 3px rgba(217, 173, 104, 0.25);
 }
 
 .search-box input {
@@ -144,8 +245,8 @@ body {
   margin: 0;
   padding: 6px;
   list-style: none;
-  background: var(--surface);
-  border: 1px solid rgba(212, 175, 55, 0.28);
+  background: #0d2442;
+  border: 1px solid rgba(143, 181, 214, 0.3);
   border-radius: var(--radius);
   box-shadow: 0 10px 30px rgba(0, 0, 0, 0.4);
   text-align: left;
@@ -277,11 +378,13 @@ body {
   width: 100%;
   aspect-ratio: 1 / 1;
   border-radius: 50%;
-  background: var(--green);
+  background:
+    radial-gradient(circle at 35% 30%, rgba(255, 255, 255, 0.16), transparent 55%),
+    linear-gradient(145deg, #4a678c, var(--green));
   overflow: hidden;
   display: grid;
   place-items: center;
-  border: 3px solid transparent;
+  border: 3px solid rgba(143, 181, 214, 0.22);
   transition: box-shadow 0.25s, transform 0.25s, border-color 0.25s;
   cursor: pointer;
 }
@@ -346,7 +449,7 @@ body {
 /* Highlighted table after search */
 .is-highlighted .pet-circle {
   border-color: var(--gold);
-  box-shadow: 0 0 0 4px rgba(212, 175, 55, 0.45), 0 10px 26px rgba(0, 0, 0, 0.4);
+  box-shadow: 0 0 0 4px rgba(217, 173, 104, 0.45), 0 10px 26px rgba(0, 0, 0, 0.45);
   transform: scale(1.04);
 }
 
@@ -376,6 +479,26 @@ body {
 }
 
 /* ---------- Responsive ---------- */
+@media (max-width: 1180px) {
+  .side-parol { opacity: calc(var(--o, 0.9) * 0.72); }
+  .side-parol--1, .side-parol--6 { --w: 104px; }
+  .side-parol--2, .side-parol--5 { --w: 68px; }
+  .side-parol--3, .side-parol--8 { --w: 88px; }
+  .side-parol--4, .side-parol--7 { --w: 62px; }
+}
+
+@media (max-width: 760px) {
+  .side-parol { opacity: 0.38; }
+  .side-parol--1 { --w: 74px; top: 4vh; left: -14px; }
+  .side-parol--2 { display: none; }
+  .side-parol--3 { --w: 64px; top: 46vh; left: -18px; }
+  .side-parol--4 { --w: 56px; top: 78vh; left: -10px; }
+  .side-parol--5 { --w: 64px; top: 5vh; right: -12px; }
+  .side-parol--6 { --w: 74px; top: 24vh; right: -16px; }
+  .side-parol--7 { display: none; }
+  .side-parol--8 { --w: 64px; top: 72vh; right: -18px; }
+}
+
 @media (max-width: 420px) {
   .pet-grid { gap: 18px 4px; }
   .pet-table { flex-basis: calc((100% - 8px) / 3); }
