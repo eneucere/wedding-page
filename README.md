@@ -1,86 +1,176 @@
-# Our Honeymoon Fund — Wedding Page
+# Everett & Mairegem — Wedding Page
 
-A Cloudflare Worker that serves our wedding page: honeymoon fund QR codes for **Venmo** and **Zelle**, with a guest photo and video upload section planned next.
+A Cloudflare Worker that serves our wedding page: honeymoon fund QR codes for **Venmo** and **Zelle**, plus a private guest photo & video uploader with an admin-only gallery.
 
-## Current status
+## What guests see
 
-- The static wedding page lives in `public/` and is served by the Worker in `src/index.js`.
-- The guest upload form, R2 storage integration, and `/admin` gallery are not built yet.
-- No R2 binding, Turnstile keys, or secrets are required for this initial deploy.
+- Honeymoon fund cards:
+  - **Venmo:** Everett Neucere · 281-923-3901 · @EverettNeucere, QR code and **Open Venmo** button
+  - **Zelle:** Mairegem Lampong · 346-857-8797, **Scan the code in the app.** and QR code
+- **Share your photos & videos** section:
+  - Optional name field
+  - Drag-and-drop or file picker
+  - Photos up to 50 MB each; videos up to 2 minutes and 500 MB each
+  - Up to 20 files per upload, including at most 3 videos
+  - Guests cannot browse anyone else's uploads
 
-## Project layout
+Originals are stored untouched at full quality. For photos, the browser generates a 1,600px JPEG preview that is used only in the admin gallery; downloading always returns the original file.
 
-```
-public/                 Static site served by the Worker
-  index.html            Page content
-  styles.css            Layout, colors, typography, responsive rules
-  assets/               QR codes, favicon, bundled fonts + licenses
-src/
-  index.js              Cloudflare Worker entry point (currently serves static assets)
-wrangler.jsonc          Worker configuration — name, entry point, static assets
-package.json            Wrangler scripts and local dev dependency
-LICENSE                 Apache License 2.0
-```
+## How uploads work
 
-## Preview locally
+1. The browser validates files, generates photo previews, and checks video durations.
+2. `POST /api/uploads/start` verifies Turnstile, validates metadata, and opens an R2 multipart upload for each file.
+3. The browser sends each file in 24 MiB chunks to `PUT /api/uploads/part`, which streams each chunk into R2 through the `PHOTOS` binding.
+4. Photo previews are sent to `PUT /api/uploads/preview`.
+5. `POST /api/uploads/complete` finalizes the multipart uploads, checks the total size against the declared size, verifies file signatures (JPEG/PNG/WebP/HEIC/AVIF/GIF/MP4/MOV/WebM), then marks the upload complete.
+6. Failed chunks are retried automatically up to two times.
 
-No build step is needed to view the static page. From the project root:
+No R2 S3 API token, presigned URLs, or bucket CORS policy are needed. The bucket stays private and is only accessed through the Worker binding.
 
-```powershell
-python -m http.server 4173 --directory public
-```
+### Upload limits
 
-Then visit <http://localhost:4173>.
+Defined in `src/constants.js`:
 
-To run the actual Worker locally, install Node.js 22.19+ and run:
+| Limit | Value |
+|---|---|
+| Files per batch | 20 |
+| Videos per batch | 3 |
+| Max photo size | 50 MB |
+| Max video size | 500 MB |
+| Max video duration | 2 minutes (checked in the browser) |
+| Photo preview | 1600px long edge, JPEG, 3 MB max |
+| Chunk size | 24 MiB |
 
-```powershell
-npm install
-npm run dev
-```
+`wrangler.jsonc` also defines a rate limiter (`UPLOAD_RATE_LIMITER`, 60 requests/60s per key). Upload starts are keyed by IP; chunks are keyed by upload session so one large video does not block other guests behind the same venue Wi-Fi.
 
-Then visit <http://localhost:8787>.
+## Admin gallery
 
-## Deploying with Cloudflare Workers Builds
+The gallery lives at `/admin/` and its API under `/admin/api/*`. It lists completed uploads newest first, with filters for photos and videos, image previews, video playback, original downloads, and permanent delete.
 
-The Worker name in `wrangler.jsonc` is **`wedding-page`**. The Worker name in the Cloudflare dashboard must match it.
+**Protect `/admin` with Cloudflare Access before sharing the page.** Without an Access policy, anyone who knows the URL could open the gallery. See setup step 6 below.
 
-1. In the Cloudflare dashboard, open **Workers & Pages → Create application → GitHub**.
-2. Select the `eneucere/wedding-page` repository.
-3. Use these build settings:
-   - **Project name:** `wedding-page`
-   - **Production branch:** `main`
-   - **Root directory:** leave blank
-   - **Build command:** `npm run build` (or leave blank)
-   - **Deploy command:** `npx wrangler deploy`
-4. Select **Save and Deploy**.
+Access enforces the email sign-in at Cloudflare's edge before requests reach the admin page or admin APIs, so the Worker does not implement a separate login. The admin routes are not otherwise protected — do not share or print the `/admin/` URL with guests.
 
-The site will be available at:
+## Cloudflare setup
+
+### 1. Workers Paid
+
+Enable **Workers Paid** ($5/month) in the Cloudflare dashboard.
+
+### 2. Create the R2 bucket
+
+Create a private R2 bucket named **`wedding-guest-uploads`**. Leave public access disabled.
+
+The bucket is bound to the Worker in `wrangler.jsonc` as `PHOTOS`. The bucket must exist before the Worker deploys, or the build will fail on the binding.
+
+### 3. Create a Turnstile widget
+
+Create a Turnstile widget for the Worker hostname, e.g. `wedding-page.YOUR-SUBDOMAIN.workers.dev`. Keep the Site Key and Secret Key.
+
+### 4. Connect the repository to Workers Builds
+
+1. In Cloudflare: **Workers & Pages → Create application → GitHub**.
+2. Select `eneucere/wedding-page`.
+3. Worker name: **`wedding-page`** (must match `wrangler.jsonc`).
+4. Production branch: `main`.
+5. Build command: `npm run build` (or blank).
+6. Deploy command: `npx wrangler deploy`.
+7. Save and deploy.
+
+The site is served at:
 
 ```text
 https://wedding-page.<your-account-subdomain>.workers.dev
 ```
 
-Every push to `main` triggers a new deploy. Use that final URL to generate the guest QR code.
+Every push to `main` redeploys it. If the Worker already exists in Cloudflare under a different name, rename either the Worker or the `name` field in `wrangler.jsonc` so they match.
 
-## Planned upload setup
+### 5. Runtime variables and secrets
 
-The guest upload feature will use:
+In the Worker: **Settings → Variables and Secrets**:
 
-- **R2 bucket:** `wedding-guest-uploads`, bound to the Worker as `PHOTOS`
-- **Worker secrets:** `TURNSTILE_SECRET_KEY`, `R2_ACCOUNT_ID`, `R2_ACCESS_KEY_ID`, `R2_SECRET_ACCESS_KEY`
-- **Plain variable:** `TURNSTILE_SITE_KEY`
-- **Cloudflare Access** on `/admin` for the private gallery for the couple only
+| Name | Type | Value |
+|---|---|---|
+| `TURNSTILE_SITE_KEY` | Plain text | Turnstile Site Key |
+| `TURNSTILE_SECRET_KEY` | Secret | Turnstile Secret Key |
 
-Guests will upload without needing an account, can optionally enter their name, and cannot browse other guests' uploads. Originals are stored untouched; smaller previews are generated only for the admin gallery.
+No R2 credentials are needed at runtime. The uploader section stays hidden until the bucket binding and both Turnstile values are present.
 
-## Page content
+### 6. Protect `/admin` with Cloudflare Access
 
-- **Venmo:** Everett Neucere · 281-923-3901 · @EverettNeucere, with QR code and **Open Venmo** button
-- **Zelle:** Mairegem Lampong · 346-857-8797, with bold **Scan the code in the app.** instruction and QR code
+In **Zero Trust → Access → Applications → Add an application → Self-hosted**:
 
-Both QR codes were cropped from the supplied screenshots and verified to decode correctly at desktop and phone sizes.
+- **Application name:** `Wedding Admin`
+- **Domain:** `wedding-page.<your-account-subdomain>.workers.dev`
+- **Path:** `admin` (covers `/admin` and its subpaths; if the UI asks for separate paths, add `admin` and `admin/*`)
+- **Session duration:** one week or one month
+- **Identity provider:** One-time PIN
+- **Policy:** Allow → Include → Emails → your email addresses
 
-## License
+Verify in a private browser window that `/admin/` prompts for email sign-in while `/` remains public.
 
-Apache License 2.0 — see `LICENSE`.
+### Do not make the R2 bucket public
+
+Everything is served through the Worker. The bucket needs no CORS policy, custom domain, or public `r2.dev` URL.
+
+## Local development
+
+Requires Node.js 22.19+.
+
+```powershell
+npm install
+Copy-Item .dev.vars.example .dev.vars
+npm run dev
+```
+
+Then open <http://localhost:8787>. The example `.dev.vars` uses Cloudflare's Turnstile test keys, so uploads work without creating a widget. Local R2 data is stored under `.wrangler/` (ignored by Git).
+
+To inspect the local gallery while developing, visit <http://localhost:8787/admin/>. Access is not active locally.
+
+Useful checks:
+
+```powershell
+npm run build                 # no-op validation script used by Workers Builds
+npx wrangler deploy --dry-run # bundle and validate bindings without deploying
+```
+
+To preview only the static page without the Worker:
+
+```powershell
+python -m http.server 4173 --directory public
+```
+
+## Project layout
+
+```text
+public/                     Static assets served by the Worker
+  index.html                Honeymoon cards + upload section
+  styles.css                Page styles
+  upload.js                 Upload UI, image previews, chunked uploads, Turnstile
+  admin/
+    index.html              Admin gallery shell (Access-protected)
+    admin.css               Admin gallery styles
+    admin.js                Admin list, filters, lightbox, download, delete
+  assets/                   QR codes, favicon, bundled fonts + licenses
+src/
+  index.js                  Worker entry point and routing
+  uploads.js                Upload start/part/preview/complete handlers
+  admin.js                  Admin gallery APIs
+  storage.js                R2 metadata helpers and file signature checks
+  turnstile.js              Server-side Turnstile verification
+  http.js                   JSON/error helpers and input sanitizing
+  constants.js              Upload limits, MIME types, chunk size
+wrangler.jsonc              Worker name, static assets, R2 binding, rate limiter
+package.json                Wrangler scripts and dev dependency
+.dev.vars.example           Local-only Turnstile test keys
+README.md
+LICENSE                     Apache License 2.0
+```
+
+## Privacy notes
+
+- Guests cannot see other guests' uploads; only `/admin` (behind Access) can list or download them.
+- R2 object keys use random UUIDs and are never exposed publicly.
+- Images display a generic file-type icon if the browser cannot preview a format (for example HEIC in some desktop browsers); the original file is still available in the admin gallery.
+- The QR codes and payment links are embedded in the public page, so share the page URL and guest QR code thoughtfully.
+- Incomplete multipart uploads left by abandoned sessions are automatically aborted by R2 after 7 days.

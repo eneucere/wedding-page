@@ -94,10 +94,95 @@
       </article>
 
     </section>
+
+    <!-- Guest photo & video uploads (shown only when uploads are configured) -->
+    <section class="share" id="share" aria-labelledby="share-title" hidden>
+      <div class="share__intro">
+        <p class="eyebrow">From your camera roll</p>
+        <h2 id="share-title">Share your <em>photos &amp; videos</em></h2>
+        <p class="share__copy">
+          Did you capture a moment we might have missed? Send us your favorites.
+          They go straight to us&mdash;guests can&rsquo;t browse them here.
+        </p>
+        <ul class="share__limits" aria-label="Upload details">
+          <li>Photos up to 50 MB each</li>
+          <li>Videos up to 2 minutes and 500 MB each</li>
+          <li>Up to 20 files at once, including 3 videos</li>
+          <li>Originals kept at full quality</li>
+        </ul>
+      </div>
+
+      <div class="share__panel">
+        <form id="upload-form" class="upload-form" novalidate>
+          <div class="field">
+            <label for="guest-name">Your name <span class="field__optional">optional</span></label>
+            <input
+              type="text"
+              id="guest-name"
+              name="guestName"
+              maxlength="80"
+              autocomplete="name"
+              placeholder="e.g. Alex &amp; Jordan"
+            >
+          </div>
+
+          <div
+            class="dropzone"
+            id="dropzone"
+            role="button"
+            tabindex="0"
+            aria-label="Choose photos or videos to upload"
+            aria-describedby="dropzone-details"
+          >
+            <span class="dropzone__icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 16V4"/>
+                <path d="m7.5 8.5 4.5-4.5 4.5 4.5"/>
+                <path d="M4 15.5v2.75A1.75 1.75 0 0 0 5.75 20h12.5A1.75 1.75 0 0 0 20 18.25V15.5"/>
+              </svg>
+            </span>
+            <span class="dropzone__text">
+              <strong>Choose photos or videos</strong>
+              <span>or drag and drop them here</span>
+            </span>
+            <input
+              id="file-input"
+              type="file"
+              accept="image/jpeg,image/png,image/webp,image/heic,image/heif,image/gif,image/avif,video/mp4,video/quicktime,video/webm,.jpg,.jpeg,.png,.webp,.heic,.heif,.gif,.avif,.mp4,.mov,.m4v,.webm"
+              multiple
+              hidden
+            >
+          </div>
+          <p class="upload-note" id="dropzone-details">Your photos and videos are sent privately to Everett &amp; Mairegem.</p>
+
+          <ul id="file-list" class="file-list" aria-label="Selected files" hidden></ul>
+
+          <div id="turnstile-container" class="turnstile-container"></div>
+          <p id="upload-message" class="form-message" role="status" aria-live="polite"></p>
+
+          <button type="submit" id="upload-submit" class="button share__button" disabled>
+            Upload photos &amp; videos
+          </button>
+        </form>
+
+        <div id="upload-success" class="upload-success" hidden tabindex="-1">
+          <span class="upload-success__icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="m5 12.5 4.2 4.2L19 6.8"/>
+            </svg>
+          </span>
+          <h3>Thank you!</h3>
+          <p>Your photos and videos are safely with us. We can&rsquo;t wait to see them.</p>
+          <button type="button" id="upload-more" class="button button--outline">Share more</button>
+        </div>
+      </div>
+    </section>
   </main>
 
   <footer class="site-footer">
     <p><span class="heart" aria-hidden="true">&#9829;</span> Thank you for celebrating with us.</p>
   </footer>
+
+  <script src="upload.js" defer></script>
 </body>
 </html>

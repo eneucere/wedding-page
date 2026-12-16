@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Guest Uploads · Everett &amp; Mairegem</title>
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="#fbf8f2">
+  <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../styles.css">
+  <link rel="stylesheet" href="admin.css">
+</head>
+<body class="admin">
+  <header class="admin-header">
+    <div class="admin-header__inner">
+      <div>
+        <p class="eyebrow">Everett &amp; Mairegem</p>
+        <h1>Guest uploads</h1>
+        <p class="admin-summary" id="summary">Loading uploads…</p>
+      </div>
+      <div class="admin-header__actions">
+        <a class="button button--outline button--small" href="../">View page</a>
+        <button type="button" class="button button--small" id="refresh">Refresh</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="admin-main">
+    <div class="admin-toolbar">
+      <div class="filter-group" role="group" aria-label="Filter uploads">
+        <button type="button" class="filter is-active" data-filter="all" aria-pressed="true">All</button>
+        <button type="button" class="filter" data-filter="image" aria-pressed="false">Photos</button>
+        <button type="button" class="filter" data-filter="video" aria-pressed="false">Videos</button>
+      </div>
+      <p class="admin-note">Newest first &middot; Download saves the untouched original file.</p>
+    </div>
+
+    <p id="admin-message" class="admin-message" role="status" aria-live="polite"></p>
+
+    <div id="empty-state" class="empty-state" hidden>
+      <h2>No uploads yet</h2>
+      <p>When guests share photos or videos, they&rsquo;ll show up here.</p>
+    </div>
+
+    <div id="gallery" class="gallery"></div>
+  </main>
+
+  <dialog id="lightbox" class="lightbox" aria-labelledby="lightbox-title">
+    <div class="lightbox__inner">
+      <button type="button" class="lightbox__close" id="lightbox-close" aria-label="Close preview">&times;</button>
+      <div class="lightbox__stage" id="lightbox-stage"></div>
+      <div class="lightbox__bar">
+        <div class="lightbox__info">
+          <p class="lightbox__title" id="lightbox-title"></p>
+          <p class="lightbox__sub" id="lightbox-sub"></p>
+        </div>
+        <div class="lightbox__actions">
+          <a class="button button--small" id="lightbox-download" href="#" download>Download original</a>
+        </div>
+      </div>
+    </div>
+  </dialog>
+
+  <script src="admin.js" defer></script>
+</body>
+</html>

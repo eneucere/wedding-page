@@ -1,0 +1,6 @@
+# Copy this file to .dev.vars for local development only.
+# .dev.vars is ignored by Git — never put real production secrets in the repo.
+#
+# Turnstile test keys (always pass, for local development only):
+TURNSTILE_SITE_KEY=1x00000000000000000000AA
+TURNSTILE_SECRET_KEY=1x0000000000000000000000000000000AA
