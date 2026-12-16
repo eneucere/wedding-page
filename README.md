@@ -3,13 +3,17 @@
 A Cloudflare Worker that serves our wedding page: honeymoon fund QR codes for **Venmo** and **Zelle**, plus a private guest photo & video uploader with an admin-only gallery.
 
 - **Live site:** <https://wedding.neucere.com/>
+- **Seating chart:** <https://wedding.neucere.com/seating-chart/>
 - **Admin gallery:** <https://wedding.neucere.com/admin/> (protected by Cloudflare Access)
-- **Guest QR code target:** `https://wedding.neucere.com/`
+- **Guest QR code targets:**
+  - Main page: `https://wedding.neucere.com/`
+  - Seating chart: `https://wedding.neucere.com/seating-chart/`
 
 The Worker is still reachable at `https://wedding-page.neucere1.workers.dev/` as a fallback, but `https://wedding.neucere.com/` is the canonical address.
 
 ## What guests see
 
+- A large **Find Your Seat** button at the very top of the main page, linking to `/seating-chart/`.
 - Honeymoon fund cards:
   - **Venmo:** Everett Neucere · 281-923-3901 · @EverettNeucere, QR code and **Open Venmo** button
   - **Zelle:** Mairegem Lampong · 346-857-8797, **Scan the code in the app.** and QR code
@@ -49,6 +53,24 @@ Defined in `src/constants.js`:
 | Chunk size | 24 MiB |
 
 `wrangler.jsonc` also defines a rate limiter (`UPLOAD_RATE_LIMITER`, 60 requests/60s per key). Upload starts are keyed by IP; chunks are keyed by upload session so one large video does not block other guests behind the same venue Wi-Fi.
+
+## Seating chart (`/seating-chart/`)
+
+The guest-facing **Find Your Seat** page is merged into this Worker as static files under `public/seating-chart/`, served at:
+
+```text
+https://wedding.neucere.com/seating-chart/
+```
+
+Guests can search their name to see their pet-named table and tap tables on the chart to see who is seated there. It is public and intentionally has no pin or login. It has its own **“← Back to wedding page”** link at the top, and the main page has a large **Find Your Seat** button at the top linking here.
+
+- **Separate guest QR code:** `https://wedding.neucere.com/seating-chart/` (include the trailing slash to avoid the `307` redirect from `/seating-chart`).
+- **Guest list:** `public/seating-chart/guests.csv` with `guest_name,table` columns. `table` must match a pet name in `data.js`. The page fetches this file relative to `/seating-chart/`.
+- **Table layout and pet photos:** `public/seating-chart/data.js` and `public/seating-chart/pets_small/` (23 JPGs, all referenced by `data.js`). Keep file paths relative, as they are now.
+- **Page code:** `index.html`, `styles.css`, and `script.js` in `public/seating-chart/`.
+- **Privacy note:** `guests.csv` is a public static file by design in this version. Anyone with the URL can download it and read all guest names, and it is committed to the public GitHub repository. Do not put private information in it.
+
+No separate Worker, DNS record, Turnstile widget, or Access policy is required for the seating chart. The existing Worker serves `/seating-chart/` as static assets, and Cloudflare Access only covers `/admin`.
 
 ## Admin gallery
 
@@ -162,6 +184,13 @@ public/                     Static assets served by the Worker
     index.html              Admin gallery shell (Access-protected)
     admin.css               Admin gallery styles
     admin.js                Admin list, filters, lightbox, download, delete
+  seating-chart/            Guest-facing "Find Your Seat" static page (/seating-chart/)
+    index.html              Search bar + pet-table chart
+    styles.css              Seating chart styles
+    script.js               Renders chart, loads guests.csv, powers search
+    data.js                 Pet table names + photo paths
+    guests.csv              Public guest list (guest_name,table)
+    pets_small/             Pet table photos (23 JPGs)
   assets/                   QR codes, favicon, bundled fonts + licenses
 src/
   index.js                  Worker entry point and routing
@@ -184,4 +213,5 @@ LICENSE                     Apache License 2.0
 - R2 object keys use random UUIDs and are never exposed publicly.
 - Images display a generic file-type icon if the browser cannot preview a format (for example HEIC in some desktop browsers); the original file is still available in the admin gallery.
 - The QR codes and payment links are embedded in the public page, so share the page URL and guest QR code thoughtfully.
+- The seating chart is public by design: guest names and table assignments are in `public/seating-chart/guests.csv`, which anyone can download from `https://wedding.neucere.com/seating-chart/guests.csv` (and from the public GitHub repo). Keep that in mind before adding any sensitive information.
 - Incomplete multipart uploads left by abandoned sessions are automatically aborted by R2 after 7 days.

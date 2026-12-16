@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Find Your Seat &middot; Everett &amp; Mairegem</title>
+<meta name="description" content="Find your table for Everett and Mairegem's wedding." />
+<meta name="theme-color" content="#122e25" />
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml" />
+<link rel="stylesheet" href="styles.css?v=7" />
+</head>
+<body>
+
+<nav class="back-nav" aria-label="Back to wedding page">
+  <a class="back-link" href="../">&larr; Back to wedding page</a>
+</nav>
+
+<header class="topbar">
+  <h1>Seating Chart</h1>
+  <p class="subtitle">Search your name to find your table</p>
+
+  <div class="search-wrap">
+    <div class="search-box">
+      <span class="search-icon" aria-hidden="true">🔍</span>
+      <input id="searchInput" type="search" autocomplete="off"
+             placeholder="Type your name… e.g. Jane Smith" aria-label="Search for your name" />
+      <button id="clearBtn" type="button" aria-label="Clear search" hidden>×</button>
+    </div>
+    <ul id="suggestions" class="suggestions" hidden></ul>
+    <p id="noResults" class="no-results" hidden>
+      No match found — try a different spelling, or check with the hosts.
+    </p>
+  </div>
+</header>
+
+<!-- Result card: shown after a successful search -->
+<section id="resultCard" class="result-card" hidden aria-live="polite">
+  <button id="resultClose" type="button" aria-label="Close result">×</button>
+  <div id="resultPhoto" class="result-photo"></div>
+  <div class="result-text">
+    <p id="resultGuest" class="result-guest"></p>
+    <h2 id="resultTable"></h2>
+    <p id="resultHint" class="result-hint"></p>
+    <p id="resultOthers" class="result-others"></p>
+  </div>
+</section>
+
+<main class="chart" id="chart" aria-label="Seating chart">
+
+  <!-- Chapel -->
+  <section class="chapel-section" aria-label="Chapel">
+    <div class="chapel"><span>Chapel</span></div>
+  </section>
+
+  <!-- Pet tables: 8 rows x 3, rendered by script.js from data.js -->
+  <section id="petTables" class="pet-grid" aria-label="Guest tables"></section>
+
+  <!-- Bottom entrance (single rectangle) -->
+  <footer class="entrances" aria-hidden="true">
+    <div class="entrance"><span>Entrance</span></div>
+  </footer>
+
+</main>
+
+<p class="foot-note">Tables are named after our pets 🐾 · Tap a table to see who's seated there</p>
+
+<script src="data.js?v=7"></script>
+<script src="script.js?v=6"></script>
+</body>
+</html>
