@@ -1,0 +1,453 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Guest Sign-In Lookup &middot; Everett &amp; Mairegem</title>
+<style>
+@page { size: Letter; margin: 0; }
+* { box-sizing: border-box; }
+html, body { margin: 0; padding: 0; }
+body {
+  font-family: "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+  color: #13233d;
+  background: #e8ecf2;
+  -webkit-print-color-adjust: exact;
+  print-color-adjust: exact;
+}
+.page {
+  position: relative;
+  width: 8.5in;
+  height: 11in;
+  padding: 0.38in 0.42in 0.32in;
+  background: #ffffff;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  page-break-after: always;
+  break-after: page;
+}
+.page:last-child { page-break-after: auto; break-after: auto; }
+@media screen {
+  body { padding: 24px 0; }
+  .page { margin: 0 auto 24px; box-shadow: 0 3px 18px rgba(19, 35, 61, 0.18); }
+}
+.page-head {
+  flex: 0 0 auto;
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 16px;
+  border-bottom: 2px solid #17304d;
+  padding-bottom: 5px;
+  margin-bottom: 5px;
+}
+.eyebrow {
+  font-size: 7pt;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: #8a6a2f;
+  margin-bottom: 2px;
+}
+h1 {
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 19pt;
+  font-weight: 600;
+  line-height: 1.05;
+  margin: 0;
+  color: #17304d;
+}
+.head-meta {
+  text-align: right;
+  font-size: 8pt;
+  line-height: 1.45;
+  color: #4d5f7a;
+  white-space: nowrap;
+}
+.head-meta strong { color: #17304d; font-weight: 700; }
+.orientation {
+  flex: 0 0 auto;
+  font-size: 7.6pt;
+  line-height: 1.3;
+  color: #4d5f7a;
+  margin: 0 0 7px;
+}
+.orientation strong { color: #17304d; }
+.cols {
+  flex: 1 1 auto;
+  min-height: 0;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.28in;
+}
+.col {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  min-height: 0;
+}
+.col-head,
+.guest-row {
+  display: grid;
+  grid-template-columns: 1.80in 0.94in 0.27in 0.56in;
+  column-gap: 0.04in;
+  align-items: center;
+}
+.col-head {
+  flex: 0 0 auto;
+  height: 0.22in;
+  padding: 0 3px;
+  font-size: 6.9pt;
+  font-weight: 700;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+  color: #5b6d86;
+  border-bottom: 1px solid #c6d0de;
+}
+.row-col { text-align: center; }
+.letter {
+  flex: 0 0 auto;
+  height: 0.24in;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 2px 3px 0;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 11pt;
+  font-weight: 700;
+  color: #17304d;
+  line-height: 1;
+}
+.letter::after {
+  content: "";
+  flex: 1 1 auto;
+  height: 1px;
+  background: #d7dfea;
+}
+.guest-row {
+  flex: 0 0 auto;
+  height: 0.2in;
+  padding: 0 3px;
+  font-size: 8.9pt;
+  line-height: 1;
+  border-bottom: 0.5px solid #edf1f6;
+}
+.guest-row .name {
+  font-weight: 600;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  color: #13233d;
+}
+.guest-row .table {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  color: #1f3555;
+}
+.guest-row .row-col { color: #1f3555; }
+.guest-row .col-val { color: #4d5f7a; }
+</style>
+</head>
+<body>
+<section class="page" aria-label="Page 1 of 3">
+  <header class="page-head">
+    <div>
+      <div class="eyebrow">Everett &amp; Mairegem</div>
+      <h1>Guest Sign-In Lookup</h1>
+    </div>
+    <div class="head-meta">
+      <div><strong>Sorted by last name</strong></div>
+      <div>Page 1 of 3</div>
+    </div>
+  </header>
+  <p class="orientation">Ask for the guest&rsquo;s last name &middot; <strong>Rows</strong> run from the Chapel (Row 1) to the Entrance (Row 8) &middot; <strong>Columns</strong> are Left, Middle, and Right</p>
+  <div class="cols">
+<div class="col">
+<div class="col-head"><span>Guest</span><span>Table</span><span class="row-col">Row</span><span>Column</span></div>
+<div class="letter">A</div>
+<div class="guest-row"><span class="name">Janice Abarquez</span><span class="table">Gizmo</span><span class="row-col">5</span><span class="col-val">Right</span></div>
+<div class="guest-row"><span class="name">Jewel Abarquez</span><span class="table">Gizmo</span><span class="row-col">5</span><span class="col-val">Right</span></div>
+<div class="guest-row"><span class="name">Kylie Abarquez</span><span class="table">Gizmo</span><span class="row-col">5</span><span class="col-val">Right</span></div>
+<div class="guest-row"><span class="name">Marlon Abarquez</span><span class="table">Gizmo</span><span class="row-col">5</span><span class="col-val">Right</span></div>
+<div class="guest-row"><span class="name">Meagan Abbott</span><span class="table">Mouse</span><span class="row-col">5</span><span class="col-val">Left</span></div>
+<div class="guest-row"><span class="name">Hyacinth Abella</span><span class="table">Benito</span><span class="row-col">8</span><span class="col-val">Left</span></div>
+<div class="guest-row"><span class="name">Ronnie Abella</span><span class="table">Benito</span><span class="row-col">8</span><span class="col-val">Left</span></div>
+<div class="guest-row"><span class="name">Brooke Adair</span><span class="table">Fobe</span><span class="row-col">6</span><span class="col-val">Right</span></div>
+<div class="guest-row"><span class="name">David Almanzan</span><span class="table">Carrot</span><span class="row-col">7</span><span class="col-val">Right</span></div>
+<div class="guest-row"><span class="name">Wendy Almanzan</span><span class="table">Carrot</span><span class="row-col">7</span><span class="col-val">Right</span></div>
+<div class="guest-row"><span class="name">Justin Alvarado</span><span class="table">Jeremy</span><span class="row-col">1</span><span class="col-val">Left</span></div>
+<div class="guest-row"><span class="name">Kate Alvarado</span><span class="table">Jeremy</span><span class="row-col">1</span><span class="col-val">Left</span></div>
+<div class="guest-row"><span class="name">Keith Alvarado</span><span class="table">Jeremy</span><span class="row-col">1</span><span class="col-val">Left</span></div>
+<div class="guest-row"><span class="name">Marko Alvarado</span><span class="table">Jeremy</span><span class="row-col">1</span><span class="col-val">Left</span></div>
+<div class="guest-row"><span class="name">Leo Antonio</span><span class="table">Aki</span><span class="row-col">6</span><span class="col-val">Middle</span></div>
+<div class="guest-row"><span class="name">Pamela Antonio</span><span class="table">Aki</span><span class="row-col">6</span><span class="col-val">Middle</span></div>
+<div class="guest-row"><span class="name">Amanda Ashcroft</span><span class="table">Carrot</span><span class="row-col">7</span><span class="col-val">Right</span></div>
+<div class="guest-row"><span class="name">Matthew &quot;Austin&quot; Ashcroft</span><span class="table">Carrot</span><span class="row-col">7</span><span class="col-val">Right</span></div>
+<div class="letter">B</div>
+<div class="guest-row"><span class="name">Gervin Bahr</span><span class="table">Jason</span><span class="row-col">2</span><span class="col-val">Left</span></div>
+<div class="guest-row"><span class="name">Molly Bahr</span><span class="table">Jason</span><span class="row-col">2</span><span class="col-val">Left</span></div>
+<div class="guest-row"><span class="name">Alan Barhorst</span><span class="table">Bandit</span><span class="row-col">2</span><span class="col-val">Middle</span></div>
+<div class="guest-row"><span class="name">Amber Barhorst</span><span class="table">Bart</span><span class="row-col">2</span><span class="col-val">Right</span></div>
+<div class="guest-row"><span class="name">Clayton Barhorst</span><span class="table">Bart</span><span class="row-col">2</span><span class="col-val">Right</span></div>
+<div class="guest-row"><span class="name">Dana Barhorst</span><span class="table">Bart</span><span class="row-col">2</span><span class="col-val">Right</span></div>
+<div class="guest-row"><span class="name">Dina Barhorst</span><span class="table">Bandit</span><span class="row-col">2</span><span class="col-val">Middle</span></div>
+<div class="guest-row"><span class="name">Donna Barhorst</span><span class="table">Bandit</span><span class="row-col">2</span><span class="col-val">Middle</span></div>
+<div class="guest-row"><span class="name">Jay Barhorst</span><span class="table">Bart</span><span class="row-col">2</span><span class="col-val">Right</span></div>
+<div class="guest-row"><span class="name">Jeffrey Barhorst</span><span class="table">Bart</span><span class="row-col">2</span><span class="col-val">Right</span></div>
+<div class="guest-row"><span class="name">Lisa Barhorst</span><span class="table">Bandit</span><span class="row-col">2</span><span class="col-val">Middle</span></div>
+<div class="guest-row"><span class="name">Reicher Barhorst</span><span class="table">Bart</span><span class="row-col">2</span><span class="col-val">Right</span></div>
+<div class="guest-row"><span class="name">Rhonda Barhorst</span><span class="table">Bandit</span><span class="row-col">2</span><span class="col-val">Middle</span></div>
+<div class="guest-row"><span class="name">Sadie Barhorst</span><span class="table">Bart</span><span class="row-col">2</span><span class="col-val">Right</span></div>
+<div class="guest-row"><span class="name">Warren Barhorst</span><span class="table">Bandit</span><span class="row-col">2</span><span class="col-val">Middle</span></div>
+<div class="guest-row"><span class="name">Christina Barnett</span><span class="table">Rambo</span><span class="row-col">4</span><span class="col-val">Middle</span></div>
+<div class="guest-row"><span class="name">Joy Barola</span><span class="table">Jeremy</span><span class="row-col">1</span><span class="col-val">Left</span></div>
+<div class="guest-row"><span class="name">Sol Barola</span><span class="table">Jeremy</span><span class="row-col">1</span><span class="col-val">Left</span></div>
+<div class="guest-row"><span class="name">Natalie Blair</span><span class="table">Rebecca</span><span class="row-col">1</span><span class="col-val">Right</span></div>
+<div class="guest-row"><span class="name">Andy Bowman</span><span class="table">Rebecca</span><span class="row-col">1</span><span class="col-val">Right</span></div>
+</div>
+<div class="col">
+<div class="col-head"><span>Guest</span><span>Table</span><span class="row-col">Row</span><span>Column</span></div>
+<div class="letter">C</div>
+<div class="guest-row"><span class="name">Calvin Caeg</span><span class="table">Aki</span><span class="row-col">6</span><span class="col-val">Middle</span></div>
+<div class="guest-row"><span class="name">Jenilee Caeg</span><span class="table">Aki</span><span class="row-col">6</span><span class="col-val">Middle</span></div>
+<div class="guest-row"><span class="name">Ida Calago</span><span class="table">Rachel</span><span class="row-col">1</span><span class="col-val">Middle</span></div>
+<div class="guest-row"><span class="name">Junalyn Calapardo</span><span class="table">Benito</span><span class="row-col">8</span><span class="col-val">Left</span></div>
+<div class="guest-row"><span class="name">Ted Calapardo</span><span class="table">Benito</span><span class="row-col">8</span><span class="col-val">Left</span></div>
+<div class="guest-row"><span class="name">Emily Cantu</span><span class="table">Carrot</span><span class="row-col">7</span><span class="col-val">Right</span></div>
+<div class="guest-row"><span class="name">Jose Cantu</span><span class="table">Carrot</span><span class="row-col">7</span><span class="col-val">Right</span></div>
+<div class="guest-row"><span class="name">Taylor Casillas</span><span class="table">Mai</span><span class="row-col">4</span><span class="col-val">Left</span></div>
+<div class="guest-row"><span class="name">Amaya Chau</span><span class="table">Jeremy</span><span class="row-col">1</span><span class="col-val">Left</span></div>
+<div class="guest-row"><span class="name">Harry Chau</span><span class="table">Jeremy</span><span class="row-col">1</span><span class="col-val">Left</span></div>
+<div class="guest-row"><span class="name">Stephen Cooper</span><span class="table">Rebecca</span><span class="row-col">1</span><span class="col-val">Right</span></div>
+<div class="guest-row"><span class="name">Walter Cooper</span><span class="table">Fobe</span><span class="row-col">6</span><span class="col-val">Right</span></div>
+<div class="guest-row"><span class="name">Diego Coronado</span><span class="table">Mai</span><span class="row-col">4</span><span class="col-val">Left</span></div>
+<div class="letter">D</div>
+<div class="guest-row"><span class="name">Enrique Delgado</span><span class="table">Bow</span><span class="row-col">4</span><span class="col-val">Right</span></div>
+<div class="guest-row"><span class="name">Karmel Delgado</span><span class="table">Fobe</span><span class="row-col">6</span><span class="col-val">Right</span></div>
+<div class="guest-row"><span class="name">Klementine Delgado</span><span class="table">Fobe</span><span class="row-col">6</span><span class="col-val">Right</span></div>
+<div class="guest-row"><span class="name">Lj Delgado</span><span class="table">Fobe</span><span class="row-col">6</span><span class="col-val">Right</span></div>
+<div class="guest-row"><span class="name">Maria Fe Delgado</span><span class="table">Bow</span><span class="row-col">4</span><span class="col-val">Right</span></div>
+<div class="guest-row"><span class="name">Miggy Delos Santos</span><span class="table">Jeremy</span><span class="row-col">1</span><span class="col-val">Left</span></div>
+<div class="guest-row"><span class="name">Griselda Diaz</span><span class="table">Mai</span><span class="row-col">4</span><span class="col-val">Left</span></div>
+<div class="guest-row"><span class="name">Bebar Dimagan</span><span class="table">Charlotte</span><span class="row-col">8</span><span class="col-val">Middle</span></div>
+<div class="guest-row"><span class="name">Elizabeth Dimagan</span><span class="table">Charlotte</span><span class="row-col">8</span><span class="col-val">Middle</span></div>
+<div class="letter">E</div>
+<div class="guest-row"><span class="name">Eben Escalona</span><span class="table">Rebecca</span><span class="row-col">1</span><span class="col-val">Right</span></div>
+<div class="letter">F</div>
+<div class="guest-row"><span class="name">Pamela Ferrette</span><span class="table">Mouse</span><span class="row-col">5</span><span class="col-val">Left</span></div>
+<div class="guest-row"><span class="name">Golda Flores</span><span class="table">Rachel</span><span class="row-col">1</span><span class="col-val">Middle</span></div>
+<div class="guest-row"><span class="name">Rex Flores</span><span class="table">Rachel</span><span class="row-col">1</span><span class="col-val">Middle</span></div>
+<div class="guest-row"><span class="name">Senovio Franco</span><span class="table">Mouse</span><span class="row-col">5</span><span class="col-val">Left</span></div>
+<div class="letter">G</div>
+<div class="guest-row"><span class="name">Yvonnie Gaines</span><span class="table">Bow</span><span class="row-col">4</span><span class="col-val">Right</span></div>
+<div class="guest-row"><span class="name">Bing Galila</span><span class="table">Aki</span><span class="row-col">6</span><span class="col-val">Middle</span></div>
+<div class="guest-row"><span class="name">Leonora Galila</span><span class="table">Aki</span><span class="row-col">6</span><span class="col-val">Middle</span></div>
+<div class="guest-row"><span class="name">Bang Gallego</span><span class="table">Rambo</span><span class="row-col">4</span><span class="col-val">Middle</span></div>
+<div class="guest-row"><span class="name">Dennis Gallego</span><span class="table">Rambo</span><span class="row-col">4</span><span class="col-val">Middle</span></div>
+<div class="guest-row"><span class="name">Jacqueline Garcia</span><span class="table">Carlton Banks</span><span class="row-col">5</span><span class="col-val">Middle</span></div>
+<div class="guest-row"><span class="name">Douglas Gehrke</span><span class="table">Bow</span><span class="row-col">4</span><span class="col-val">Right</span></div>
+<div class="guest-row"><span class="name">Thel Gilbert</span><span class="table">Bowtie</span><span class="row-col">6</span><span class="col-val">Left</span></div>
+<div class="guest-row"><span class="name">Amber Gillespie</span><span class="table">Mouse</span><span class="row-col">5</span><span class="col-val">Left</span></div>
+<div class="guest-row"><span class="name">Dusty Gonzalas</span><span class="table">Meli</span><span class="row-col">7</span><span class="col-val">Middle</span></div>
+<div class="guest-row"><span class="name">Sheryl Gonzales</span><span class="table">Meli</span><span class="row-col">7</span><span class="col-val">Middle</span></div>
+<div class="guest-row"><span class="name">Lester Guerrero</span><span class="table">Gizmo</span><span class="row-col">5</span><span class="col-val">Right</span></div>
+</div>
+  </div>
+</section>
+
+<section class="page" aria-label="Page 2 of 3">
+  <header class="page-head">
+    <div>
+      <div class="eyebrow">Everett &amp; Mairegem</div>
+      <h1>Guest Sign-In Lookup</h1>
+    </div>
+    <div class="head-meta">
+      <div><strong>Sorted by last name</strong></div>
+      <div>Page 2 of 3</div>
+    </div>
+  </header>
+  <p class="orientation">Ask for the guest&rsquo;s last name &middot; <strong>Rows</strong> run from the Chapel (Row 1) to the Entrance (Row 8) &middot; <strong>Columns</strong> are Left, Middle, and Right</p>
+  <div class="cols">
+<div class="col">
+<div class="col-head"><span>Guest</span><span>Table</span><span class="row-col">Row</span><span>Column</span></div>
+<div class="letter">H</div>
+<div class="guest-row"><span class="name">Kjerstyn Hansen</span><span class="table">Mouse</span><span class="row-col">5</span><span class="col-val">Left</span></div>
+<div class="guest-row"><span class="name">Dennis Hayes</span><span class="table">Queen Betts</span><span class="row-col">3</span><span class="col-val">Middle</span></div>
+<div class="guest-row"><span class="name">Patty Hayes</span><span class="table">Queen Betts</span><span class="row-col">3</span><span class="col-val">Middle</span></div>
+<div class="guest-row"><span class="name">Debbie Heidemann</span><span class="table">Queen Betts</span><span class="row-col">3</span><span class="col-val">Middle</span></div>
+<div class="guest-row"><span class="name">Ronnie Heidemann</span><span class="table">Queen Betts</span><span class="row-col">3</span><span class="col-val">Middle</span></div>
+<div class="guest-row"><span class="name">Justin Herbison</span><span class="table">Jeremy</span><span class="row-col">1</span><span class="col-val">Left</span></div>
+<div class="guest-row"><span class="name">Kirsten Hernandez</span><span class="table">Bowtie</span><span class="row-col">6</span><span class="col-val">Left</span></div>
+<div class="guest-row"><span class="name">Kim Alba Hindi</span><span class="table">Pizza</span><span class="row-col">7</span><span class="col-val">Left</span></div>
+<div class="guest-row"><span class="name">Chris Hom</span><span class="table">Bart</span><span class="row-col">2</span><span class="col-val">Right</span></div>
+<div class="guest-row"><span class="name">King Hom</span><span class="table">Bandit</span><span class="row-col">2</span><span class="col-val">Middle</span></div>
+<div class="guest-row"><span class="name">Laura Hom</span><span class="table">Bart</span><span class="row-col">2</span><span class="col-val">Right</span></div>
+<div class="guest-row"><span class="name">Lauren Hopkins</span><span class="table">Bowtie</span><span class="row-col">6</span><span class="col-val">Left</span></div>
+<div class="guest-row"><span class="name">Frank Hufstedler</span><span class="table">Charlotte</span><span class="row-col">8</span><span class="col-val">Middle</span></div>
+<div class="guest-row"><span class="name">Jennifer Hufstedler</span><span class="table">Charlotte</span><span class="row-col">8</span><span class="col-val">Middle</span></div>
+<div class="guest-row"><span class="name">Zasha Hufstedler</span><span class="table">Charlotte</span><span class="row-col">8</span><span class="col-val">Middle</span></div>
+<div class="guest-row"><span class="name">Zoe Hufstedler</span><span class="table">Charlotte</span><span class="row-col">8</span><span class="col-val">Middle</span></div>
+<div class="letter">J</div>
+<div class="guest-row"><span class="name">Dennis Joya</span><span class="table">Benito</span><span class="row-col">8</span><span class="col-val">Left</span></div>
+<div class="guest-row"><span class="name">Gina Joya</span><span class="table">Benito</span><span class="row-col">8</span><span class="col-val">Left</span></div>
+<div class="guest-row"><span class="name">Lynel Jusa</span><span class="table">Chungy</span><span class="row-col">3</span><span class="col-val">Right</span></div>
+<div class="guest-row"><span class="name">Nelson Jusa</span><span class="table">Chungy</span><span class="row-col">3</span><span class="col-val">Right</span></div>
+<div class="letter">K</div>
+<div class="guest-row"><span class="name">Jadd Khayat</span><span class="table">Carlton Banks</span><span class="row-col">5</span><span class="col-val">Middle</span></div>
+<div class="guest-row"><span class="name">Rohan Khayat</span><span class="table">Carlton Banks</span><span class="row-col">5</span><span class="col-val">Middle</span></div>
+<div class="guest-row"><span class="name">Xochitl Khayat</span><span class="table">Carlton Banks</span><span class="row-col">5</span><span class="col-val">Middle</span></div>
+<div class="guest-row"><span class="name">Charlotte Killion</span><span class="table">Jason</span><span class="row-col">2</span><span class="col-val">Left</span></div>
+<div class="guest-row"><span class="name">Claudia Killion</span><span class="table">Jason</span><span class="row-col">2</span><span class="col-val">Left</span></div>
+<div class="guest-row"><span class="name">Kristopher Killion</span><span class="table">Jason</span><span class="row-col">2</span><span class="col-val">Left</span></div>
+<div class="guest-row"><span class="name">Rayenell Killion</span><span class="table">Jason</span><span class="row-col">2</span><span class="col-val">Left</span></div>
+<div class="letter">L</div>
+<div class="guest-row"><span class="name">Georinda Lampong</span><span class="table">Rachel</span><span class="row-col">1</span><span class="col-val">Middle</span></div>
+<div class="guest-row"><span class="name">JohnRich Levine</span><span class="table">Bow</span><span class="row-col">4</span><span class="col-val">Right</span></div>
+<div class="guest-row"><span class="name">Eli Lledo</span><span class="table">Rebecca</span><span class="row-col">1</span><span class="col-val">Right</span></div>
+<div class="guest-row"><span class="name">Buzz Loeffler</span><span class="table">Queen Betts</span><span class="row-col">3</span><span class="col-val">Middle</span></div>
+<div class="guest-row"><span class="name">Jessica Longoria</span><span class="table">Mai</span><span class="row-col">4</span><span class="col-val">Left</span></div>
+<div class="guest-row"><span class="name">Duc Luu</span><span class="table">Gizmo</span><span class="row-col">5</span><span class="col-val">Right</span></div>
+</div>
+<div class="col">
+<div class="col-head"><span>Guest</span><span>Table</span><span class="row-col">Row</span><span>Column</span></div>
+<div class="letter">M</div>
+<div class="guest-row"><span class="name">Hahn Mai</span><span class="table">Bowtie</span><span class="row-col">6</span><span class="col-val">Left</span></div>
+<div class="guest-row"><span class="name">Hahn Mai +1</span><span class="table">Bowtie</span><span class="row-col">6</span><span class="col-val">Left</span></div>
+<div class="guest-row"><span class="name">Renato Manahan</span><span class="table">Bow</span><span class="row-col">4</span><span class="col-val">Right</span></div>
+<div class="guest-row"><span class="name">Alexandra Rose Manapsal</span><span class="table">Pizza</span><span class="row-col">7</span><span class="col-val">Left</span></div>
+<div class="guest-row"><span class="name">Gau Manapsal</span><span class="table">Pizza</span><span class="row-col">7</span><span class="col-val">Left</span></div>
+<div class="guest-row"><span class="name">Lex Manapsal</span><span class="table">Pizza</span><span class="row-col">7</span><span class="col-val">Left</span></div>
+<div class="guest-row"><span class="name">Tristan Benedict Manapsal</span><span class="table">Pizza</span><span class="row-col">7</span><span class="col-val">Left</span></div>
+<div class="guest-row"><span class="name">Jackie Marquina</span><span class="table">Carlton Banks</span><span class="row-col">5</span><span class="col-val">Middle</span></div>
+<div class="guest-row"><span class="name">Jorge Marquina</span><span class="table">Carlton Banks</span><span class="row-col">5</span><span class="col-val">Middle</span></div>
+<div class="guest-row"><span class="name">Liana Marquina</span><span class="table">Carlton Banks</span><span class="row-col">5</span><span class="col-val">Middle</span></div>
+<div class="guest-row"><span class="name">Luke Marquina</span><span class="table">Carlton Banks</span><span class="row-col">5</span><span class="col-val">Middle</span></div>
+<div class="guest-row"><span class="name">Michael Marquina</span><span class="table">Carlton Banks</span><span class="row-col">5</span><span class="col-val">Middle</span></div>
+<div class="guest-row"><span class="name">Bill Martin</span><span class="table">Jason</span><span class="row-col">2</span><span class="col-val">Left</span></div>
+<div class="guest-row"><span class="name">Tricia Martin</span><span class="table">Jason</span><span class="row-col">2</span><span class="col-val">Left</span></div>
+<div class="guest-row"><span class="name">Robert McClure</span><span class="table">Mouse</span><span class="row-col">5</span><span class="col-val">Left</span></div>
+<div class="guest-row"><span class="name">Margaret Mclelland</span><span class="table">Jason</span><span class="row-col">2</span><span class="col-val">Left</span></div>
+<div class="guest-row"><span class="name">Patricia Michel</span><span class="table">Carrot</span><span class="row-col">7</span><span class="col-val">Right</span></div>
+<div class="guest-row"><span class="name">Elizabeth Miller</span><span class="table">Rachel</span><span class="row-col">1</span><span class="col-val">Middle</span></div>
+<div class="guest-row"><span class="name">Ryan Miller</span><span class="table">Rachel</span><span class="row-col">1</span><span class="col-val">Middle</span></div>
+<div class="guest-row"><span class="name">Justin Murphy</span><span class="table">Queen Betts</span><span class="row-col">3</span><span class="col-val">Middle</span></div>
+<div class="guest-row"><span class="name">Natalie Murphy</span><span class="table">Queen Betts</span><span class="row-col">3</span><span class="col-val">Middle</span></div>
+<div class="letter">N</div>
+<div class="guest-row"><span class="name">Angie Neucere</span><span class="table">Jenny</span><span class="row-col">3</span><span class="col-val">Left</span></div>
+<div class="guest-row"><span class="name">Aria Neucere</span><span class="table">Jenny</span><span class="row-col">3</span><span class="col-val">Left</span></div>
+<div class="guest-row"><span class="name">Eileen Neucere</span><span class="table">Rachel</span><span class="row-col">1</span><span class="col-val">Middle</span></div>
+<div class="guest-row"><span class="name">Evans Neucere</span><span class="table">Rachel</span><span class="row-col">1</span><span class="col-val">Middle</span></div>
+<div class="guest-row"><span class="name">Finn Neucere</span><span class="table">Jenny</span><span class="row-col">3</span><span class="col-val">Left</span></div>
+<div class="guest-row"><span class="name">John Neucere</span><span class="table">Jenny</span><span class="row-col">3</span><span class="col-val">Left</span></div>
+<div class="guest-row"><span class="name">Juliana Neucere</span><span class="table">Jenny</span><span class="row-col">3</span><span class="col-val">Left</span></div>
+<div class="guest-row"><span class="name">Larry Neucere</span><span class="table">Jenny</span><span class="row-col">3</span><span class="col-val">Left</span></div>
+<div class="guest-row"><span class="name">Laura Neucere</span><span class="table">Jenny</span><span class="row-col">3</span><span class="col-val">Left</span></div>
+<div class="guest-row"><span class="name">Michael Neucere</span><span class="table">Jenny</span><span class="row-col">3</span><span class="col-val">Left</span></div>
+<div class="guest-row"><span class="name">Noah Neucere</span><span class="table">Jenny</span><span class="row-col">3</span><span class="col-val">Left</span></div>
+<div class="guest-row"><span class="name">Victoria Neucere</span><span class="table">Jenny</span><span class="row-col">3</span><span class="col-val">Left</span></div>
+<div class="guest-row"><span class="name">Quyen Nguyen</span><span class="table">Gizmo</span><span class="row-col">5</span><span class="col-val">Right</span></div>
+<div class="guest-row"><span class="name">Marcus Nicandro</span><span class="table">Meli</span><span class="row-col">7</span><span class="col-val">Middle</span></div>
+<div class="guest-row"><span class="name">Michelle Tan Nicandro</span><span class="table">Meli</span><span class="row-col">7</span><span class="col-val">Middle</span></div>
+<div class="guest-row"><span class="name">Real Nicandro</span><span class="table">Meli</span><span class="row-col">7</span><span class="col-val">Middle</span></div>
+<div class="guest-row"><span class="name">Ronan Nicandro</span><span class="table">Meli</span><span class="row-col">7</span><span class="col-val">Middle</span></div>
+<div class="guest-row"><span class="name">Eddie Niez</span><span class="table">Bow</span><span class="row-col">4</span><span class="col-val">Right</span></div>
+</div>
+  </div>
+</section>
+
+<section class="page" aria-label="Page 3 of 3">
+  <header class="page-head">
+    <div>
+      <div class="eyebrow">Everett &amp; Mairegem</div>
+      <h1>Guest Sign-In Lookup</h1>
+    </div>
+    <div class="head-meta">
+      <div><strong>Sorted by last name</strong></div>
+      <div>Page 3 of 3</div>
+    </div>
+  </header>
+  <p class="orientation">Ask for the guest&rsquo;s last name &middot; <strong>Rows</strong> run from the Chapel (Row 1) to the Entrance (Row 8) &middot; <strong>Columns</strong> are Left, Middle, and Right</p>
+  <div class="cols">
+<div class="col">
+<div class="col-head"><span>Guest</span><span>Table</span><span class="row-col">Row</span><span>Column</span></div>
+<div class="letter">O</div>
+<div class="guest-row"><span class="name">Audrey Orlino</span><span class="table">Pizza</span><span class="row-col">7</span><span class="col-val">Left</span></div>
+<div class="letter">P</div>
+<div class="guest-row"><span class="name">Helen Pajarillaga</span><span class="table">Bow</span><span class="row-col">4</span><span class="col-val">Right</span></div>
+<div class="guest-row"><span class="name">Rexie Pajarillaga</span><span class="table">Bow</span><span class="row-col">4</span><span class="col-val">Right</span></div>
+<div class="guest-row"><span class="name">Jay Parker</span><span class="table">Bowtie</span><span class="row-col">6</span><span class="col-val">Left</span></div>
+<div class="guest-row"><span class="name">Edwin Pataray</span><span class="table">Bow</span><span class="row-col">4</span><span class="col-val">Right</span></div>
+<div class="guest-row"><span class="name">Brian Pena</span><span class="table">Mai</span><span class="row-col">4</span><span class="col-val">Left</span></div>
+<div class="guest-row"><span class="name">Jasmine Pena</span><span class="table">Mai</span><span class="row-col">4</span><span class="col-val">Left</span></div>
+<div class="guest-row"><span class="name">Mike Phung</span><span class="table">Mai</span><span class="row-col">4</span><span class="col-val">Left</span></div>
+<div class="guest-row"><span class="name">Ashley Prescott</span><span class="table">Queen Betts</span><span class="row-col">3</span><span class="col-val">Middle</span></div>
+<div class="guest-row"><span class="name">Brandon Prescott</span><span class="table">Queen Betts</span><span class="row-col">3</span><span class="col-val">Middle</span></div>
+<div class="letter">R</div>
+<div class="guest-row"><span class="name">Edsel Ramos</span><span class="table">Rachel</span><span class="row-col">1</span><span class="col-val">Middle</span></div>
+<div class="guest-row"><span class="name">Rachel Randall</span><span class="table">Bowtie</span><span class="row-col">6</span><span class="col-val">Left</span></div>
+<div class="guest-row"><span class="name">Francis Reyes</span><span class="table">Rambo</span><span class="row-col">4</span><span class="col-val">Middle</span></div>
+<div class="guest-row"><span class="name">Erica Rios</span><span class="table">Fobe</span><span class="row-col">6</span><span class="col-val">Right</span></div>
+<div class="guest-row"><span class="name">Emily Rivera</span><span class="table">Rambo</span><span class="row-col">4</span><span class="col-val">Middle</span></div>
+<div class="guest-row"><span class="name">Ereida Rivera</span><span class="table">Rambo</span><span class="row-col">4</span><span class="col-val">Middle</span></div>
+<div class="guest-row"><span class="name">Dejanelle Routt</span><span class="table">Fobe</span><span class="row-col">6</span><span class="col-val">Right</span></div>
+<div class="letter">S</div>
+<div class="guest-row"><span class="name">Maresheen Ann Sabandal</span><span class="table">Aki</span><span class="row-col">6</span><span class="col-val">Middle</span></div>
+<div class="guest-row"><span class="name">Norberto Sabandal</span><span class="table">Aki</span><span class="row-col">6</span><span class="col-val">Middle</span></div>
+<div class="guest-row"><span class="name">Rudy Sacramento</span><span class="table">Chungy</span><span class="row-col">3</span><span class="col-val">Right</span></div>
+<div class="guest-row"><span class="name">Vierna Sacramento</span><span class="table">Chungy</span><span class="row-col">3</span><span class="col-val">Right</span></div>
+<div class="guest-row"><span class="name">Mary Sallyjusa</span><span class="table">Chungy</span><span class="row-col">3</span><span class="col-val">Right</span></div>
+<div class="guest-row"><span class="name">Chris Sanchez</span><span class="table">Rambo</span><span class="row-col">4</span><span class="col-val">Middle</span></div>
+<div class="guest-row"><span class="name">Azor Ched Sarmiento</span><span class="table">Benito</span><span class="row-col">8</span><span class="col-val">Left</span></div>
+<div class="guest-row"><span class="name">Beverly Sarmiento</span><span class="table">Benito</span><span class="row-col">8</span><span class="col-val">Left</span></div>
+<div class="guest-row"><span class="name">Alex Silvestre</span><span class="table">Rambo</span><span class="row-col">4</span><span class="col-val">Middle</span></div>
+<div class="guest-row"><span class="name">Dorothy Silvestre</span><span class="table">Rambo</span><span class="row-col">4</span><span class="col-val">Middle</span></div>
+<div class="guest-row"><span class="name">Chea Sokhom</span><span class="table">Meli</span><span class="row-col">7</span><span class="col-val">Middle</span></div>
+<div class="guest-row"><span class="name">Shirley Soriano</span><span class="table">Benito</span><span class="row-col">8</span><span class="col-val">Left</span></div>
+<div class="guest-row"><span class="name">Annette Stanislav</span><span class="table">Bandit</span><span class="row-col">2</span><span class="col-val">Middle</span></div>
+<div class="guest-row"><span class="name">Mark Stanislav</span><span class="table">Bandit</span><span class="row-col">2</span><span class="col-val">Middle</span></div>
+<div class="guest-row"><span class="name">Lea Stavena</span><span class="table">Carlton Banks</span><span class="row-col">5</span><span class="col-val">Middle</span></div>
+<div class="guest-row"><span class="name">Cally Steele</span><span class="table">Mouse</span><span class="row-col">5</span><span class="col-val">Left</span></div>
+<div class="guest-row"><span class="name">Arisa Suwannakinthorn</span><span class="table">Charlotte</span><span class="row-col">8</span><span class="col-val">Middle</span></div>
+<div class="guest-row"><span class="name">Sira Suwannakinthorn</span><span class="table">Charlotte</span><span class="row-col">8</span><span class="col-val">Middle</span></div>
+<div class="guest-row"><span class="name">Teeraphan Suwannakinthornn</span><span class="table">Charlotte</span><span class="row-col">8</span><span class="col-val">Middle</span></div>
+</div>
+<div class="col">
+<div class="col-head"><span>Guest</span><span>Table</span><span class="row-col">Row</span><span>Column</span></div>
+<div class="letter">T</div>
+<div class="guest-row"><span class="name">Elizabeth Tawadrous</span><span class="table">Mouse</span><span class="row-col">5</span><span class="col-val">Left</span></div>
+<div class="guest-row"><span class="name">Megan Thomas</span><span class="table">Rebecca</span><span class="row-col">1</span><span class="col-val">Right</span></div>
+<div class="guest-row"><span class="name">Anne Tindugan</span><span class="table">Chungy</span><span class="row-col">3</span><span class="col-val">Right</span></div>
+<div class="guest-row"><span class="name">Antonio Tindugan</span><span class="table">Chungy</span><span class="row-col">3</span><span class="col-val">Right</span></div>
+<div class="guest-row"><span class="name">Hendrick Tindugan</span><span class="table">Chungy</span><span class="row-col">3</span><span class="col-val">Right</span></div>
+<div class="guest-row"><span class="name">Joki Tindugan</span><span class="table">Chungy</span><span class="row-col">3</span><span class="col-val">Right</span></div>
+<div class="guest-row"><span class="name">Rihanna Tindugan</span><span class="table">Chungy</span><span class="row-col">3</span><span class="col-val">Right</span></div>
+<div class="guest-row"><span class="name">Pichda Toeung</span><span class="table">Meli</span><span class="row-col">7</span><span class="col-val">Middle</span></div>
+<div class="guest-row"><span class="name">Vida Tonacao</span><span class="table">Rachel</span><span class="row-col">1</span><span class="col-val">Middle</span></div>
+<div class="guest-row"><span class="name">James Toribio</span><span class="table">Rambo</span><span class="row-col">4</span><span class="col-val">Middle</span></div>
+<div class="guest-row"><span class="name">Jimmy Toribio</span><span class="table">Mai</span><span class="row-col">4</span><span class="col-val">Left</span></div>
+<div class="guest-row"><span class="name">Maxi Toribio</span><span class="table">Mai</span><span class="row-col">4</span><span class="col-val">Left</span></div>
+<div class="guest-row"><span class="name">Kate Tran</span><span class="table">Rebecca</span><span class="row-col">1</span><span class="col-val">Right</span></div>
+<div class="letter">V</div>
+<div class="guest-row"><span class="name">Briana Vargas</span><span class="table">Fobe</span><span class="row-col">6</span><span class="col-val">Right</span></div>
+<div class="guest-row"><span class="name">Chatie Vicencio</span><span class="table">Meli</span><span class="row-col">7</span><span class="col-val">Middle</span></div>
+<div class="guest-row"><span class="name">Tommy Vo</span><span class="table">Fobe</span><span class="row-col">6</span><span class="col-val">Right</span></div>
+<div class="letter">W</div>
+<div class="guest-row"><span class="name">Ebone Washington</span><span class="table">Mouse</span><span class="row-col">5</span><span class="col-val">Left</span></div>
+<div class="guest-row"><span class="name">Lynn Wehunt</span><span class="table">Bowtie</span><span class="row-col">6</span><span class="col-val">Left</span></div>
+<div class="guest-row"><span class="name">Jessica Westmoreland</span><span class="table">Mouse</span><span class="row-col">5</span><span class="col-val">Left</span></div>
+<div class="letter">Y</div>
+<div class="guest-row"><span class="name">Abegale Yap</span><span class="table">Pizza</span><span class="row-col">7</span><span class="col-val">Left</span></div>
+<div class="guest-row"><span class="name">Frank Yap</span><span class="table">Pizza</span><span class="row-col">7</span><span class="col-val">Left</span></div>
+<div class="guest-row"><span class="name">Kate Yu</span><span class="table">Aki</span><span class="row-col">6</span><span class="col-val">Middle</span></div>
+<div class="guest-row"><span class="name">Mary Ann Yu</span><span class="table">Aki</span><span class="row-col">6</span><span class="col-val">Middle</span></div>
+<div class="letter">Z</div>
+<div class="guest-row"><span class="name">Kevin Zabala</span><span class="table">Gizmo</span><span class="row-col">5</span><span class="col-val">Right</span></div>
+<div class="guest-row"><span class="name">Nikolas Zabala</span><span class="table">Gizmo</span><span class="row-col">5</span><span class="col-val">Right</span></div>
+<div class="guest-row"><span class="name">Nina Zabala</span><span class="table">Gizmo</span><span class="row-col">5</span><span class="col-val">Right</span></div>
+</div>
+  </div>
+</section>
+</body>
+</html>
