@@ -18,26 +18,26 @@ window.SEATING_DATA = {
 
     { pet: "Jenny",         file: "pets_small/jenny.jpg" },
     { pet: "Queen Betts",   file: "pets_small/queen-betts.jpg" },
-    { pet: "Mai",           file: "pets_small/mai.jpg" },
-
     { pet: "Chungy",        file: "pets_small/chungy.jpg" },
+
+    { pet: "Mai",           file: "pets_small/mai.jpg" },
     { pet: "Rambo",         file: "pets_small/rambo.jpg" },
     { pet: "Bow",           file: "pets_small/bow.jpg" },
 
+    { pet: "Mouse",         file: "pets_small/mouse.jpg" },
     { pet: "Carlton Banks", file: "pets_small/carlton-banks.jpg" },
-    { pet: "Carrot",        file: "pets_small/carrot.jpg" },
     { pet: "Gizmo",         file: "pets_small/gizmo.jpg" },
 
     { pet: "Bowtie",        file: "pets_small/bowtie.jpg" },
     { pet: "Aki",           file: "pets_small/aki.jpg" },
-    { pet: "Mouse",         file: "pets_small/mouse.jpg" },
-
-    { pet: "Pizza",         file: "pets_small/pizza.jpg" },
-    { pet: "Charlotte",     file: "pets_small/charlotte.jpg" },
     { pet: "Fobe",          file: "pets_small/fobe.jpg" },
 
-    { pet: "Benito",        file: "pets_small/benito.jpg" },
+    { pet: "Pizza",         file: "pets_small/pizza.jpg" },
     { pet: "Meli",          file: "pets_small/meli.jpg" },
+    { pet: "Carrot",        file: "pets_small/carrot.jpg" },
+
+    { pet: "Benito",        file: "pets_small/benito.jpg" },
+    { pet: "Charlotte",     file: "pets_small/charlotte.jpg" },
   ],
 
   // Fallback guests if guests.csv is missing/empty.
